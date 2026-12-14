@@ -3,15 +3,17 @@ import type { MetadataRoute } from "next";
 import { fetchAllPosts } from "./lib/wordpress";
 import { getCategories } from "./lib/blog";
 import { getCaseStudies } from "./lib/case-studies";
+import { getComics } from "./lib/comic-strips";
 import { RESOURCES } from "./lib/resources";
 import { PUBLISHED_COST_GUIDES } from "./lib/cost-guides";
 import { withBuildFallback } from "./lib/build-fallback";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, caseStudies, categories] = await Promise.all([
+  const [posts, caseStudies, categories, comics] = await Promise.all([
     withBuildFallback("Blog posts", fetchAllPosts, []),
     withBuildFallback("Case studies", getCaseStudies, []),
     withBuildFallback("Blog categories", getCategories, []),
+    withBuildFallback("Comics", getComics, []),
   ]);
 
   // No lastModified on pages without a real date: one that always says "now"
@@ -39,6 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: "https://pradipta.online/blog",
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    },
+
+    {
+      url: "https://pradipta.online/comics",
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     },
 
     {
@@ -93,6 +101,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const comicPages = comics.map((comic) => ({
+    url: `https://pradipta.online/comics/${comic.slug}`,
+    lastModified: new Date(comic.date),
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
+
   const categoryPages = categories.map((category) => ({
     url: `https://pradipta.online/blog?category=${category.slug}`,
     changeFrequency: "weekly" as const,
@@ -119,6 +134,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...caseStudyPages,
     ...resourcePages,
     ...blogPages,
+    ...comicPages,
     ...categoryPages,
   ];
 }

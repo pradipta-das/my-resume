@@ -2339,3 +2339,138 @@
         background-size: 100% 1px;
     }
 }
+
+/* =========================================================
+   COMICS
+========================================================= */
+
+@layer components {
+    /* Strips come in every shape, so the whole drawing is always shown
+       (object-contain on a light band), never cropped. */
+    .comic-card {
+        @apply relative flex flex-col border-b border-black;
+
+        &:hover .comic-card-title {
+            @apply text-blue;
+        }
+
+        &:hover .work-card-cta {
+            background-position: 0% 100%;
+            background-size: 100% 1px;
+        }
+    }
+
+    .comic-card-media {
+        @apply relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-black bg-black/[0.03] p-3;
+        @apply sm:p-5;
+
+        img {
+            @apply h-full w-full object-contain;
+        }
+    }
+
+    .comic-card-body {
+        @apply flex flex-1 flex-col p-3;
+        @apply sm:p-5;
+        @apply md:p-8;
+    }
+
+    .comic-card-title {
+        @apply mt-3 font-primary font-normal leading-[1.1] transition-colors duration-300;
+        @apply text-[clamp(1.5rem,2vw,2.25rem)];
+    }
+
+    /* The latest strip: drawing and text side by side from md, the drawing
+       at its own shape. */
+    .comic-card.is-featured {
+        @apply md:grid md:grid-cols-[3fr_2fr];
+
+        .comic-card-media {
+            @apply aspect-auto md:border-b-0 md:border-r md:p-8 lg:p-12;
+
+            img {
+                @apply h-auto max-h-[80vh] w-auto max-w-full;
+            }
+        }
+
+        .comic-card-body {
+            @apply md:justify-center lg:p-12;
+        }
+
+        .comic-card-title {
+            @apply text-[clamp(2rem,3.4vw,3.5rem)];
+        }
+    }
+
+    /* Earlier strips: one, two, then three per row, with rules between. */
+    .comic-grid {
+        @apply grid grid-cols-1;
+        @apply sm:grid-cols-2;
+        @apply lg:grid-cols-3;
+
+        > .comic-card {
+            @apply sm:border-r sm:even:border-r-0;
+            @apply lg:even:border-r lg:[&:nth-child(3n)]:border-r-0;
+        }
+    }
+
+    /* A single strip, at its own size, centred in a framed band. */
+    .comic-figure {
+        @apply flex justify-center border-b border-black bg-black/[0.03] px-3 py-8;
+        @apply sm:px-5;
+        @apply md:px-8 md:py-12;
+        @apply lg:px-12 lg:py-16;
+
+        img {
+            @apply h-auto max-h-[90vh] w-auto max-w-full;
+        }
+    }
+
+    .comic-transcript {
+        @apply space-y-4;
+
+        dt {
+            @apply font-secondary text-[11px] font-bold uppercase tracking-[0.14em];
+        }
+
+        dd {
+            @apply mt-1 font-primary leading-snug;
+            @apply text-[clamp(1.125rem,1.3vw,1.3rem)];
+        }
+    }
+
+    .comic-lesson {
+        @apply px-3 py-10;
+        @apply sm:px-5;
+        @apply md:px-8 md:py-14;
+        @apply lg:px-12;
+
+        /* The article's own padding is already provided here. */
+        .post-content {
+            @apply p-0;
+        }
+    }
+
+    /* Previous and next strips, side by side from md. */
+    .comic-nav {
+        @apply grid grid-cols-1 border-b border-black;
+        @apply md:grid-cols-2;
+    }
+
+    .comic-nav-link {
+        @apply block border-b border-black px-3 py-10 transition-colors last:border-b-0;
+        @apply sm:px-5;
+        @apply md:border-b-0 md:px-8 md:py-14;
+        @apply lg:px-12;
+        @apply hover:bg-black hover:text-white;
+
+        &.is-newer {
+            @apply md:border-l md:text-right;
+        }
+    }
+
+    .comic-nav-title {
+        @apply block font-primary font-normal leading-[1.1];
+        @apply text-[clamp(1.75rem,3vw,3rem)];
+    }
+}

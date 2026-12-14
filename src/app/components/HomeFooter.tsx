@@ -89,6 +89,9 @@ export default function HomeFooter() {
             <a href="/cost-estimator" data-magnetic className="link-redraw">
               Try Free Cost Calculator
             </a>
+            <Link href="/comics" data-magnetic className="link-redraw">
+              Read The Comics
+            </Link>
             <a href="https://www.studiolnc.dev" data-magnetic className="link-redraw normal-case">
               Visit studiolnc.dev
             </a>
