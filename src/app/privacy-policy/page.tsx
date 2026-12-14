@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          This website, {LEGAL.site}, is run by {LEGAL.owner}, a freelance web developer and digital consultant based in{" "}
+          This website, {LEGAL.site}, is run by {LEGAL.owner}, a consulting developer based in{" "}
           {LEGAL.country}. When this policy says &ldquo;I&rdquo;, &ldquo;me&rdquo; or &ldquo;my&rdquo;, it means me.
         </p>
         <p>

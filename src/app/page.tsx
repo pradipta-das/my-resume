@@ -32,9 +32,16 @@ const jsonLd = {
       name: siteConfig.name,
       url,
       image: `${url}/img-5.png`,
-      jobTitle: "Freelance Web Developer & Consultant",
+      jobTitle: "Consulting Developer & Technical Architect",
       knowsAbout: SKILLS,
       sameAs: Object.values(siteConfig.profiles),
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.studiolnc.dev/#organization",
+      name: "StudioLNC",
+      url: "https://www.studiolnc.dev",
+      founder: { "@id": `${url}/#person` },
     },
     {
       "@type": "ProfessionalService",
@@ -43,7 +50,7 @@ const jsonLd = {
       url,
       image: `${url}/img-5.png`,
       description:
-        "Freelance web development and consulting: WordPress sites, Shopify stores and Next.js web applications, built and looked after by one experienced developer.",
+        "Web development consulting: WordPress sites, Shopify stores and Next.js web applications, planned, built and looked after by an experienced consulting developer.",
       founder: { "@id": `${url}/#person` },
       address: { "@type": "PostalAddress", addressCountry: "IN" },
       areaServed: ["India", "United States", "United Kingdom", "Canada", "Australia"].map((name) => ({ "@type": "Country", name })),

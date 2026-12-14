@@ -11,9 +11,9 @@ import { pageAlternates, pageOpenGraph, siteConfig } from "../lib/seo";
 
 export const metadata: Metadata = {
   // Absolute: the layout's "| Pradipta Das" suffix would repeat the name.
-  title: { absolute: "About Pradipta Das | Freelance Web Developer & Consultant" },
+  title: { absolute: "About Pradipta Das | Consulting Developer & Technical Architect" },
   description:
-    "Pradipta Das, freelance web developer and consultant with 15+ years' experience building fast, findable websites with WordPress, Shopify and Next.js.",
+    "Pradipta Das, consulting developer and technical architect with 18+ years' experience building fast, findable websites with WordPress, Shopify and Next.js.",
   alternates: pageAlternates("/about"),
   openGraph: pageOpenGraph("/about"),
 };
@@ -71,7 +71,7 @@ const jsonLd = {
     name: siteConfig.name,
     url: siteConfig.url,
     image: `${siteConfig.url}/img-5.png`,
-    jobTitle: "Freelance Web Developer & Digital Consultant",
+    jobTitle: "Consulting Developer & Technical Architect",
     knowsAbout: ["Web development", "Next.js", "React", "WordPress", "Shopify", "Technical SEO", "Web performance", "UX design"],
   },
 };
@@ -140,8 +140,14 @@ export default async function AboutPage() {
 
             <div data-reveal="stagger" className="about-story">
               <p>
-                I&apos;m a freelance web developer, digital consultant and technical architect. Put simply, I help
+                I&apos;m a consulting developer and technical architect. Put simply, I help
                 businesses turn ideas into websites that work as well as they look.
+              </p>
+              <p>
+                I started out as a developer inside companies, then went independent. In 2012 I joined Vision, which
+                merged with Granicus in 2016, as a consultant and contract developer. The role grew with me, and
+                today I consult across Granicus projects on front ends, custom themes and accessibility. It&apos;s how
+                I work with every client now: as a consulting developer, not just an extra pair of hands.
               </p>
               <p>
                 Most of my days are spent somewhere between design and code: working out how a site should behave,
@@ -153,6 +159,14 @@ export default async function AboutPage() {
                 I work directly with founders and business owners, and quietly alongside agencies who need a
                 dependable developer on the team, from India to the US, the UK, Canada and Australia. Either way,
                 you talk to me, not an account manager.
+              </p>
+              <p>
+                I&apos;m also the founder of{" "}
+                <a href="https://www.studiolnc.dev" className="underline underline-offset-4">
+                  StudioLNC
+                </a>
+                , a web development studio that builds tools to keep websites fast, accessible and secure, starting
+                with a free website audit.
               </p>
               <p className="about-signature">Pradipta</p>
             </div>

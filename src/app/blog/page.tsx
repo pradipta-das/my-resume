@@ -47,7 +47,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   return {
     title: page > 1 ? `${title} (Page ${page})` : title,
     description: category
-      ? `Articles on ${category.name} by Pradipta Das: practical, measured writing from 15+ years of building for the web.`
+      ? `Articles on ${category.name} by Pradipta Das: practical, measured writing from 18+ years of building for the web.`
       : "A blog on web development, WordPress, Next.js and the business of getting websites right, by Pradipta Das.",
     alternates: pageAlternates(path),
     openGraph: pageOpenGraph(path),

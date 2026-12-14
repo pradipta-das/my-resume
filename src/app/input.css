@@ -396,22 +396,89 @@
        HERO
     ====================================================== */
 
+    /* A newspaper front page (see HomeBody). The top padding clears the
+       fixed header. */
     .hero {
-        @apply relative h-[500px] border-b border-black;
-        @apply sm:h-[600px];
-        @apply md:h-[700px];
-        @apply lg:h-[800px];
-        @apply xl:h-[1000px];
+        @apply border-b border-black px-3 pb-6 pt-[calc(64px+1.25rem)];
+        @apply sm:px-5;
+        @apply md:px-8 md:pb-8 md:pt-[calc(74px+1.75rem)];
+        @apply lg:px-12 lg:pt-[calc(74px+2.25rem)];
     }
 
-    .hero-overlay {
-        @apply absolute inset-0 bg-white/5;
+    /* Thin rule above, heavy rule below. The paper's name stays centred
+       between the two side notes, which drop out on phones. */
+    .hero-masthead {
+        @apply grid grid-cols-1 items-center justify-items-center gap-6 border-y border-b-[3px] border-black py-2;
+        @apply font-secondary text-[11px] font-semibold uppercase tracking-[0.14em];
+        @apply sm:grid-cols-[1fr_auto_1fr];
+
+        > span:first-child {
+            @apply hidden sm:inline sm:justify-self-start;
+        }
+
+        > span:last-child {
+            @apply hidden sm:inline sm:justify-self-end;
+        }
     }
 
-    .hero-letter {
-        @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -mt-[140px];
-        @apply font-primary font-normal capitalize leading-none;
-        @apply text-[clamp(2.125rem,4vw,4rem)];
+    .hero-masthead-title {
+        @apply font-primary font-semibold italic normal-case leading-none tracking-normal;
+        @apply text-[clamp(1.625rem,2.4vw,2.25rem)];
+    }
+
+    .hero-kicker {
+        @apply mt-8 text-center font-secondary font-bold uppercase tracking-[0.12em];
+        @apply text-[clamp(0.6875rem,0.8vw,0.8125rem)];
+        @apply md:mt-12;
+    }
+
+    .hero-headline {
+        @apply mx-auto mt-4 max-w-[22ch] text-center font-primary font-semibold leading-[1.02] tracking-[-0.01em];
+        @apply text-[clamp(2.5rem,6.2vw,6.5rem)];
+    }
+
+    .hero-deck {
+        @apply mx-auto mt-6 max-w-[62ch] text-center font-primary italic leading-[1.35];
+        @apply text-[clamp(1.125rem,1.45vw,1.4rem)];
+        @apply md:mt-8;
+    }
+
+    /* Three columns from md, divided by rules; stacked on phones. */
+    .hero-stories {
+        @apply mt-10 grid grid-cols-1 border-t border-black;
+        @apply md:mt-14 md:grid-cols-3;
+    }
+
+    .hero-story {
+        @apply relative flex flex-col gap-2 border-b border-black py-5 last:border-b-0;
+        @apply md:border-b-0 md:border-l md:px-6 md:py-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0;
+    }
+
+    .hero-story-section {
+        @apply text-blue font-secondary text-[11px] font-bold uppercase tracking-[0.14em];
+    }
+
+    .hero-story-title {
+        @apply font-primary font-semibold leading-[1.1];
+        @apply text-[clamp(1.5rem,2vw,2rem)];
+    }
+
+    /* The title link covers the whole story, so the column is one target. */
+    .hero-story-link {
+        @apply after:absolute after:inset-0 after:content-[''];
+        @apply focus-visible:outline-none;
+    }
+
+    .hero-story:has(.hero-story-link:focus-visible) {
+        @apply outline-2 outline-offset-4 outline-blue;
+    }
+
+    .hero-story-more {
+        @apply mt-auto pt-2 font-secondary text-sm font-medium underline-offset-4;
+    }
+
+    .hero-story:hover :is(.hero-story-link, .hero-story-more) {
+        @apply underline;
     }
 
     /* =====================================================

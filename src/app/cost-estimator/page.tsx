@@ -45,7 +45,7 @@ const FAQS = [
   {
     question: "Why is it lower than agency quotes?",
     answer:
-      "You work directly with one experienced developer, with no account managers or handoffs, and I build on proven starters, themes and plugins where they fit. The estimate also shows what the same hours typically cost with other freelancers.",
+      "You work directly with one experienced developer, with no account managers or handoffs, and I build on proven starters, themes and plugins where they fit. The estimate also shows what the same hours typically cost at freelance rates in your market.",
   },
   {
     question: "Does an urgent deadline cost more?",

@@ -23,10 +23,7 @@ if (typeof window !== "undefined") {
  *   data-sequence             the "Ideas become BLUEPRINTS become Experiences"
  *                             statement, played as a scroll-tied sequence
  *                             through its data-seq parts
- *   data-hero-image           wrapper for the hero parallax
- *   data-hero-letter          the hero "Hi!" (inner span, so GSAP transforms
- *                             don't fight the Tailwind centering translate)
- *   data-iceberg              iceberg frame: the tip is uncovered first, then
+ *   data-iceberg             iceberg frame: the tip is uncovered first, then
  *                             what lies below the waterline (tied to scroll)
  *   data-marquee              strip that loops its [data-marquee-track] upwards
  *   data-magnetic             link that leans towards the pointer (mouse only)
@@ -35,10 +32,36 @@ if (typeof window !== "undefined") {
 // Waterline of the iceberg drawing, as a fraction of the image height.
 const ICEBERG_WATERLINE = 0.52;
 
+// The studio figures come from StudioLNC's "By the numbers" (studiolnc.dev).
 const STATS = [
-  { value: 100, label: "Projects" },
-  { value: 60, label: "Brands" },
-  { value: 50, label: "Partners" },
+  { value: 18, suffix: "", label: "Years building websites" },
+  { value: 120, suffix: "+", label: "Websites shipped" },
+  { value: 41, suffix: "%", label: "Average speed gain" },
+];
+
+// The front page's three smaller stories, under the headline.
+const HERO_STORIES = [
+  {
+    section: "Case Files",
+    title: "Metro Gold Now Loads 2.5× Faster on Phones",
+    text: "Mobile load time fell from 5.1s to 2.0s. Nivshakti's went from 3.9s to 1.8s. Here's how.",
+    cta: "Read the case studies",
+    href: "/case-studies",
+  },
+  {
+    section: "Pricing",
+    title: "What Will Your Website Cost?",
+    text: "A free estimator gives you a price range and a timeline before you talk to anyone.",
+    cta: "Try the estimator",
+    href: "/cost-estimator",
+  },
+  {
+    section: "Consultations",
+    title: "Free Call. No Pitch.",
+    text: "Bring a half-formed idea or a website that isn't working. You'll get honest advice.",
+    cta: "Book a free call",
+    href: "/free-consultation",
+  },
 ];
 
 export default function HomeBody() {
@@ -54,26 +77,6 @@ export default function HomeBody() {
 
       // Shared reveals, headings, counters and border drawing.
       const undoSections = animateSections(root);
-
-      // HERO
-      gsap.from("[data-hero-letter]", {
-        yPercent: 60,
-        autoAlpha: 0,
-        duration: 1.2,
-        delay: 0.2,
-        ease: "power3.out",
-      });
-
-      gsap.to("[data-hero-image] img", {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "[data-section='hero']",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
 
       // STATEMENT SEQUENCE, tied to scroll, in two steps:
       //   1. "Ideas become" slides in, then BLUEPRINTS scrambles into being.
@@ -203,26 +206,47 @@ export default function HomeBody() {
           HERO
       ====================================================== */}
 
-      <section data-section="hero" className="hero relative z-0 overflow-hidden">
-        <div data-hero-image className="h-full w-full">
-          <Image
-            src="/hero-img.jpg"
-            alt="Mountain landscape"
-            width={1920}
-            height={1000}
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="image-cover"
-          />
+      {/* A newspaper front page: masthead, headline, standfirst, and three
+          smaller stories that link to the rest of the site. All text, so it
+          loads fast and search engines read every word. */}
+      <section data-section="hero" className="hero">
+        <div data-reveal="fade-up" className="hero-masthead">
+          <span>Vol. XVIII · On the web since 2008</span>
+          <span className="hero-masthead-title">The Blueprint</span>
+          <span>Founder, StudioLNC · Granicus since 2012</span>
         </div>
 
-        <div className="hero-overlay"></div>
+        {/* The h1 says what I do, for search; the headline under it is display copy. */}
+        <h1 data-reveal="fade-up" className="hero-kicker">
+          Pradipta Das · Consulting Developer for WordPress, Shopify &amp; Next.js
+        </h1>
 
-        <div className="hero-letter">
-          <span data-hero-letter className="block">
-            Hi!
-          </span>
+        <p data-split="words" className="hero-headline">
+          After 18 Years and 100+ Websites, Pradipta Das Still Starts With a Conversation
+        </p>
+
+        <p data-reveal="fade-up" className="hero-deck">
+          The founder of StudioLNC, and a consultant and contract developer for Granicus since 2012, has built WordPress,
+          Shopify and Next.js websites for clients in India, the US, the UK, Canada and Australia. The method
+          hasn&apos;t changed: listen first, build second.
+        </p>
+
+        <div data-reveal="stagger" className="hero-stories">
+          {HERO_STORIES.map((story) => (
+            <div key={story.href} className="hero-story">
+              <span className="hero-story-section">{story.section}</span>
+              <h2 className="hero-story-title">
+                {/* Stretched over the whole story (see .hero-story-link). */}
+                <Link href={story.href} className="hero-story-link">
+                  {story.title}
+                </Link>
+              </h2>
+              <p className="body-copy">{story.text}</p>
+              <span aria-hidden="true" className="hero-story-more">
+                {story.cta} →
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -244,11 +268,6 @@ export default function HomeBody() {
 
         <div className="intro-content">
           <div className="intro-title">
-            {/* The h1 says what I do, for search; the tagline under it is display copy. */}
-            <h1 data-reveal="fade-up" className="eyebrow normal-case">
-              Pradipta Das · Freelance WordPress, Shopify &amp; Next.js Developer
-            </h1>
-
             <p data-split="words" className="display-title">
               Every remarkable website begins long before the first line of code.
             </p>
@@ -258,7 +277,7 @@ export default function HomeBody() {
             <span className="eyebrow">Chapter I - The Seed</span>
 
             <h2 className="display-heading">
-              What Fifteen Years as a Freelance Web Developer Taught Me About Ideas
+              What Eighteen Years in Web Development Taught Me About Ideas
             </h2>
 
             <p className="body-copy mt-4">
@@ -534,11 +553,18 @@ export default function HomeBody() {
           </p>
 
           <p className="body-copy mt-3">
-            If fifteen years have taught me anything, it&apos;s that the code is rarely the hardest
+            If eighteen years have taught me anything, it&apos;s that the code is rarely the hardest
             part of web development. Understanding the person on the other side of the call is.
             Many clients have stayed for years, through redesigns, platform migrations and new
             ideas. That&apos;s simply what happens when people feel heard, and when the advice is
             honest even if it&apos;s the simpler, cheaper option.
+          </p>
+
+          <p className="body-copy mt-3">
+            My longest working relationship began in 2012 with Vision, which merged with Granicus in
+            2016. I joined as a consultant and contract developer, and the role has grown with me:
+            I&apos;m still with them today, consulting across projects on front ends, custom themes
+            and accessibility.
           </p>
 
           <Link href="/case-studies" data-magnetic className="display-link link-sweep mt-4">
@@ -569,10 +595,11 @@ export default function HomeBody() {
             <h2 className="display-heading">Every Project Leaves a Story Behind</h2>
 
             <p className="body-copy mt-4">
-              A hundred-odd projects, sixty brands and fifty partners later, the chronicles are
-              mostly made of small moments: an online store that finally felt effortless, a
-              WordPress site a team could update without calling anyone, a page that went from slow
-              to instant.
+              Eighteen years on, the chronicles are mostly made of small moments: an online store
+              that finally felt effortless, a WordPress site a team could update without calling
+              anyone, a page that went from slow to instant. With my team at StudioLNC, those moments
+              now come with numbers: more than 120 websites shipped, 1,400 audits run, and an average
+              41% speed gain on the sites we fix.
             </p>
 
             <p className="body-copy mt-3">
@@ -580,7 +607,12 @@ export default function HomeBody() {
               <Link href="/blog" className="underline underline-offset-2">
                 The Journal
               </Link>
-              . And if you&apos;re carrying a story of your own, half-formed or fully planned, I&apos;m
+              , and I turn others into tools at{" "}
+              <a href="https://www.studiolnc.dev" className="underline underline-offset-2">
+                StudioLNC
+              </a>
+              , the web development studio I founded to keep websites fast, accessible and secure.
+              And if you&apos;re carrying a story of your own, half-formed or fully planned, I&apos;m
               always happy to listen. No pitch, just a conversation.
             </p>
 
@@ -594,7 +626,7 @@ export default function HomeBody() {
               <div key={stat.label} data-divider className="stat last:before:hidden">
                 <div className="stat-number">
                   <span data-count>{stat.value}</span>
-                  <sup>+</sup>
+                  {stat.suffix && <sup>{stat.suffix}</sup>}
                 </div>
 
                 <div className="stat-label">{stat.label}</div>

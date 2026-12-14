@@ -10,7 +10,7 @@ import { pageAlternates, pageOpenGraph, siteConfig } from "../lib/seo";
 export const metadata: Metadata = {
   title: "Free WordPress, Shopify & Next.js Resources",
   description:
-    "Free WordPress, Shopify and Next.js plugins, starters and checklists from 15+ years of web development, made for real projects and free to use.",
+    "Free WordPress, Shopify and Next.js plugins, starters and checklists from 18+ years of web development, made for real projects and free to use.",
   alternates: pageAlternates("/resources"),
   openGraph: pageOpenGraph("/resources"),
 };

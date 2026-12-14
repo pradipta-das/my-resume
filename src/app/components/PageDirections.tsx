@@ -5,7 +5,7 @@ import Link from "next/link";
 const DIRECTIONS = [
   { label: "Start here", title: "Homepage", href: "/", copy: "Who I am, what I build and how I work." },
   { label: "Work", title: "Case Studies", href: "/case-studies", copy: "Websites, stores and apps I've built for clients." },
-  { label: "Reading", title: "The Journal", href: "/blog", copy: "Notes and lessons from 15+ years of web development." },
+  { label: "Reading", title: "The Journal", href: "/blog", copy: "Notes and lessons from 18+ years of web development." },
   { label: "Free", title: "Resources", href: "/resources", copy: "Plugins, starters and checklists from real projects." },
   { label: "Budget", title: "Cost Estimator", href: "/cost-estimator", copy: "A ballpark price for your website in a few minutes." },
   { label: "Talk", title: "Free Consultation", href: "/free-consultation", copy: "A free call to talk your project through." },

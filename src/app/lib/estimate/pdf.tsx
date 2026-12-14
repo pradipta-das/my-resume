@@ -175,7 +175,7 @@ function EstimateDocument({ estimate, answers, date }: { estimate: Estimate; ans
         <View style={styles.header}>
           <View>
             <Text style={styles.name}>{siteConfig.name}</Text>
-            <Text style={styles.tagline}>Freelance WordPress, Shopify & Next.js Developer</Text>
+            <Text style={styles.tagline}>Consulting Developer for WordPress, Shopify & Next.js</Text>
           </View>
           <View style={styles.headerRight}>
             <Text style={styles.docTitle}>Website estimate</Text>

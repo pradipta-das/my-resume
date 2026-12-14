@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Pradipta Das",
-  title: "Pradipta Das | Freelance WordPress, Shopify & Next.js Developer",
+  title: "Pradipta Das | Consulting Developer for WordPress, Shopify & Next.js",
   description:
-    "Notes and lessons from 15+ years as a freelance web developer and consultant, building WordPress sites, Shopify stores and Next.js web applications.",
+    "Notes and lessons from 18+ years in web development, from a consulting developer who builds WordPress sites, Shopify stores and Next.js web applications.",
   url: "https://pradipta.online",
   locale: "en_IN",
   // Public profiles: shown in the footer and listed as "sameAs" in structured data.

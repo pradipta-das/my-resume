@@ -104,7 +104,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
           suits: "A simple page while you test an idea, if you have the time to build it",
         },
         {
-          option: "Freelancer (with me)",
+          option: "Working with me",
           price: formatRange(priceHours(PROJECT_HOURS.businessTemplate.hours, "INR"), "INR"),
           suits: "Most small businesses: one person who designs, builds and supports the site",
         },
