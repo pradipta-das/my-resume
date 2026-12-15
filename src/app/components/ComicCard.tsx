@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { ComicSummary } from "../lib/comic-strips";
 import { formatDate } from "../lib/blog";
 
-// One strip on the comics listing. The whole drawing is shown, never cropped,
-// since the joke is often in the corner. The latest strip is drawn larger.
+// One strip on the comics listing, shown through a portrait window onto its
+// top panels. The latest strip runs beside its title and excerpt.
 export default function ComicCard({ comic, featured = false }: { comic: ComicSummary; featured?: boolean }) {
   return (
     <article className={featured ? "comic-card is-featured" : "comic-card"}>
@@ -15,7 +15,7 @@ export default function ComicCard({ comic, featured = false }: { comic: ComicSum
             alt={comic.image.alt}
             width={comic.image.width}
             height={comic.image.height}
-            sizes={featured ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+            sizes={featured ? "(min-width: 1024px) 42vw, (min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
             priority={featured}
           />
         ) : (
@@ -25,26 +25,31 @@ export default function ComicCard({ comic, featured = false }: { comic: ComicSum
         )}
       </div>
 
+      {/* Two groups, so the featured card can pin the title up top and the link at the bottom. */}
       <div data-reveal="fade-up" className="comic-card-body">
-        <p className="blog-meta">
-          <span>{featured ? `Latest · No. ${comic.number}` : `No. ${comic.number}`}</span>
-          <span>
-            <time dateTime={comic.date}>{formatDate(comic.date)}</time>
+        <div>
+          <p className="blog-meta">
+            <span>{featured ? `Latest · No. ${comic.number}` : `No. ${comic.number}`}</span>
+            <span>
+              <time dateTime={comic.date}>{formatDate(comic.date)}</time>
+            </span>
+          </p>
+
+          <h2 className="comic-card-title">
+            {/* Stretched over the whole card, so the card is one link. */}
+            <Link href={`/comics/${comic.slug}`} className="work-card-link">
+              {comic.title}
+            </Link>
+          </h2>
+        </div>
+
+        <div className="comic-card-text">
+          {comic.excerpt && <p className="body-copy max-w-[520px]">{comic.excerpt}</p>}
+
+          <span aria-hidden="true" className="work-card-cta link-sweep">
+            Read the strip →
           </span>
-        </p>
-
-        <h2 className="comic-card-title">
-          {/* Stretched over the whole card, so the card is one link. */}
-          <Link href={`/comics/${comic.slug}`} className="work-card-link">
-            {comic.title}
-          </Link>
-        </h2>
-
-        {comic.excerpt && <p className="body-copy mt-3 max-w-[520px]">{comic.excerpt}</p>}
-
-        <span aria-hidden="true" className="work-card-cta link-sweep">
-          Read the strip →
-        </span>
+        </div>
       </div>
     </article>
   );

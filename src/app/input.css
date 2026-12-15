@@ -1969,9 +1969,11 @@
         @apply md:grid-cols-2;
     }
 
+    /* Room above and below on phones too, where the big title would
+       otherwise sit right on the rules. */
     .blog-cta-title {
-        @apply flex items-center border-b border-black p-3;
-        @apply sm:p-5;
+        @apply flex items-center border-b border-black px-3 py-8;
+        @apply sm:px-5 sm:py-10;
         @apply md:border-b-0 md:border-r md:p-8;
         @apply lg:p-12;
 
@@ -1981,8 +1983,8 @@
     }
 
     .blog-cta-body {
-        @apply flex flex-col justify-center p-3;
-        @apply sm:p-5;
+        @apply flex flex-col justify-center px-3 py-8;
+        @apply sm:px-5 sm:py-10;
         @apply md:p-8;
         @apply lg:p-12;
     }
@@ -2208,6 +2210,11 @@
             @apply sm:max-lg:even:border-l;
             @apply lg:[&:not(:nth-child(3n+1))]:border-l;
         }
+
+        /* Two cards share the row rather than leaving an empty third cell. */
+        &.is-pair {
+            @apply lg:grid-cols-2;
+        }
     }
 
     .resource-card {
@@ -2344,9 +2351,11 @@
    COMICS
 ========================================================= */
 
+/* Strips are drawn tall (portrait, panels stacked), the shape that fills a
+   phone and a LinkedIn feed. */
 @layer components {
-    /* Strips come in every shape, so the whole drawing is always shown
-       (object-contain on a light band), never cropped. */
+    /* -------- Listing -------- */
+
     .comic-card {
         @apply relative flex flex-col border-b border-black;
 
@@ -2360,19 +2369,30 @@
         }
     }
 
+    /* A portrait window onto the top of the strip: the setup shows, and a
+       strip taller than 4:5 keeps its punchline for the strip's own page. */
     .comic-card-media {
-        @apply relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-black bg-black/[0.03] p-3;
-        @apply sm:p-5;
+        @apply relative aspect-[4/5] overflow-hidden border-b border-black bg-white;
 
         img {
-            @apply h-full w-full object-contain;
+            @apply h-full w-full object-cover object-top;
         }
     }
 
+    /* Title group, then excerpt and link; the link sits at the bottom so
+       cards in a row line up. */
     .comic-card-body {
-        @apply flex flex-1 flex-col p-3;
+        @apply flex flex-1 flex-col gap-3 p-3;
         @apply sm:p-5;
         @apply md:p-8;
+    }
+
+    .comic-card-text {
+        @apply flex flex-1 flex-col;
+
+        .work-card-cta {
+            @apply pt-5;
+        }
     }
 
     .comic-card-title {
@@ -2380,21 +2400,22 @@
         @apply text-[clamp(1.5rem,2vw,2.25rem)];
     }
 
-    /* The latest strip: drawing and text side by side from md, the drawing
-       at its own shape. */
+    /* The latest strip: strip on the left, its title at the top right and
+       the excerpt and link at the bottom right, from md. */
     .comic-card.is-featured {
-        @apply md:grid md:grid-cols-[3fr_2fr];
+        @apply md:grid md:grid-cols-2;
+        @apply lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)];
 
         .comic-card-media {
-            @apply aspect-auto md:border-b-0 md:border-r md:p-8 lg:p-12;
-
-            img {
-                @apply h-auto max-h-[80vh] w-auto max-w-full;
-            }
+            @apply md:border-b-0 md:border-r;
         }
 
         .comic-card-body {
-            @apply md:justify-center lg:p-12;
+            @apply lg:p-12;
+        }
+
+        .comic-card-text {
+            @apply md:justify-end;
         }
 
         .comic-card-title {
@@ -2414,20 +2435,86 @@
         }
     }
 
-    /* A single strip, at its own size, centred in a framed band. */
-    .comic-figure {
-        @apply flex justify-center border-b border-black bg-black/[0.03] px-3 py-8;
+    /* -------- A single strip -------- */
+
+    /* Phones: title, strip, notes, one under the other. Large screens: the
+       strip runs down the left at reading size, read by scrolling, with the
+       title and the notes beside it. */
+    .comic-spread {
+        @apply grid grid-cols-1 border-b border-black;
+        grid-template-areas: "head" "strip" "notes";
+
+        @variant lg {
+            grid-template-columns: minmax(0, 1.4fr) minmax(360px, 1fr);
+            grid-template-rows: auto 1fr;
+            grid-template-areas: "strip head" "strip notes";
+        }
+
+        &.is-textonly {
+            @variant lg {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "head" "notes";
+            }
+        }
+    }
+
+    .comic-spread-head {
+        grid-area: head;
+        @apply border-b border-black px-3 pb-8 pt-[calc(64px+2.5rem)];
         @apply sm:px-5;
-        @apply md:px-8 md:py-12;
-        @apply lg:px-12 lg:py-16;
+        @apply md:px-8 md:pb-12 md:pt-[calc(74px+3.5rem)];
+        @apply lg:px-12 lg:pb-10 lg:pt-[calc(74px+4rem)];
+    }
+
+    .comic-title {
+        @apply mt-5 max-w-[20ch] font-primary font-normal leading-[1.08] tracking-[0.01em];
+        @apply text-[clamp(2.5rem,5.5vw,4rem)];
+        @apply lg:text-[clamp(2.5rem,3.4vw,4rem)];
+    }
+
+    .comic-standfirst {
+        @apply mt-6 max-w-[640px] font-primary italic font-light leading-[1.35];
+        @apply text-[clamp(1.25rem,1.6vw,1.5rem)];
+    }
+
+    /* On white, so the paper drawn into a strip blends in. No side padding
+       on phones, where every pixel of width counts. */
+    .comic-spread-strip {
+        grid-area: strip;
+        @apply border-b border-black bg-white px-0 py-4;
+        @apply sm:px-5 sm:py-6;
+        @apply md:px-8 md:py-8;
+        @apply lg:border-b-0 lg:border-r lg:px-12 lg:pb-12 lg:pt-[calc(74px+3rem)];
+    }
+
+    /* Full width up to a comfortable reading size; a tall strip is read by
+       scrolling, like a webcomic, never shrunk to fit the screen. */
+    .comic-figure-frame {
+        @apply mx-auto w-full max-w-[880px];
 
         img {
-            @apply h-auto max-h-[90vh] w-auto max-w-full;
+            @apply h-auto w-full;
+        }
+    }
+
+    .comic-spread-notes {
+        grid-area: notes;
+    }
+
+    .comic-note {
+        @apply border-t border-black p-3 first:border-t-0;
+        @apply sm:p-5;
+        @apply md:p-8;
+        @apply lg:px-12 lg:py-10;
+
+        /* The article's own padding is already provided here. */
+        .post-content {
+            @apply mt-5 p-0;
         }
     }
 
     .comic-transcript {
-        @apply space-y-4;
+        @apply mt-5 space-y-4;
 
         dt {
             @apply font-secondary text-[11px] font-bold uppercase tracking-[0.14em];
@@ -2436,18 +2523,6 @@
         dd {
             @apply mt-1 font-primary leading-snug;
             @apply text-[clamp(1.125rem,1.3vw,1.3rem)];
-        }
-    }
-
-    .comic-lesson {
-        @apply px-3 py-10;
-        @apply sm:px-5;
-        @apply md:px-8 md:py-14;
-        @apply lg:px-12;
-
-        /* The article's own padding is already provided here. */
-        .post-content {
-            @apply p-0;
         }
     }
 
@@ -2472,5 +2547,60 @@
     .comic-nav-title {
         @apply block font-primary font-normal leading-[1.1];
         @apply text-[clamp(1.75rem,3vw,3rem)];
+    }
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+@layer components {
+    /* A heading band above a grid of cards on a platform page. */
+    /* The eyebrow's own bottom margin spaces it from the title. */
+    .service-band {
+        @apply border-b border-black px-3 pb-8 pt-14;
+        @apply sm:px-5;
+        @apply md:px-8 md:pb-10 md:pt-20;
+        @apply lg:px-12;
+    }
+
+    .service-band-title {
+        @apply max-w-[22ch] font-primary font-normal leading-[1.08] tracking-[0.01em];
+        @apply text-[clamp(2rem,4vw,3.75rem)];
+    }
+
+    /* One project: picture and text side by side from md, rather than one
+       picture stretched across the whole page. */
+    .work-grid.is-single {
+        @apply md:grid-cols-1;
+
+        .work-card {
+            @apply md:col-span-1 md:grid md:grid-cols-2 md:border-r-0;
+        }
+
+        /* :last-child outranks the wide 21:9 rule for a lone last card. */
+        .work-card:last-child .work-card-media {
+            @apply md:aspect-auto md:min-h-[360px] md:border-b-0 md:border-r;
+        }
+    }
+}
+
+/* =========================================================
+   COST GUIDES
+========================================================= */
+
+@layer components {
+    /* Text keeps its reading width; the price tables use the whole column,
+       so every column shows on a laptop instead of scrolling sideways. */
+    .cost-guide-content {
+        @apply max-w-none;
+
+        > section > :not(.wp-block-table) {
+            @apply max-w-[74ch];
+        }
+
+        .wp-block-table {
+            @apply max-w-[1100px];
+        }
     }
 }

@@ -562,13 +562,14 @@ export default function ConsultationForm() {
       ====================================================== */}
 
       <section className="estimator-hero">
-        <span data-reveal="fade-up" className="eyebrow">
-          Free consultation call
-        </span>
-
-        <h1 data-split="words" className="estimator-hero-title">
-          Let&apos;s talk about what you&apos;re building.
+        {/* The h1 says what's here, for search; the headline under it is display copy. */}
+        <h1 data-reveal="fade-up" className="eyebrow normal-case">
+          Free Website Consultation Call with a WordPress, Shopify &amp; Next.js Developer
         </h1>
+
+        <p data-split="words" className="estimator-hero-title">
+          Let&apos;s talk about what you&apos;re building.
+        </p>
 
         <div data-reveal="fade-up" className="consult-hero-body">
           <p className="body-copy max-w-[520px]">

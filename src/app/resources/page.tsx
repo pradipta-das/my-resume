@@ -47,13 +47,14 @@ export default function ResourcesPage() {
         ====================================================== */}
 
         <section className="blog-hero">
-          <span data-reveal="fade-up" className="eyebrow">
-            Free Resources
-          </span>
-
-          <h1 data-split="words" className="blog-hero-title">
-            From my workbench, free to take.
+          {/* The h1 says what's here, for search; the headline under it is display copy. */}
+          <h1 data-reveal="fade-up" className="eyebrow normal-case">
+            Free WordPress, Shopify &amp; Next.js Resources: Plugins, Starters and Checklists
           </h1>
+
+          <p data-split="words" className="blog-hero-title">
+            From my workbench, free to take.
+          </p>
 
           <div data-reveal="fade-up" className="blog-hero-meta">
             <p className="body-copy max-w-[560px]">

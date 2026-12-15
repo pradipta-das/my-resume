@@ -12,9 +12,13 @@ import { formatRange } from "./estimate/format";
  *
  * DRAFTS: a guide with `draft: true` can be opened at its address to check it,
  * but is kept out of search (noindex), the sitemap and every link on the site,
- * and shows a "draft" note. The content below started as demo data: replace
- * the running costs, the example and the FAQs with real figures and a real
- * project, then set `draft: false` to publish the guide.
+ * and shows a "draft" note. Set `draft: false` to publish it.
+ *
+ * The worked examples are real projects (each links its case study), except
+ * the migration guide's, which is labelled as an illustration. Their hours
+ * and weeks are estimates from each project's scope. Running costs are public
+ * prices as of December 2026 (Shopify India, Razorpay, Stripe); recheck them
+ * when the guide's `updated` date changes.
  */
 
 export type CostOption = {
@@ -65,7 +69,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   {
     slug: "website-india",
     draft: true,
-    updated: "2026-11-01",
+    updated: "2026-12-15",
     type: "Websites · India",
     title: "Website Development Cost in India",
     seoTitle: "Website Development Cost in India (2026 Price Guide)",
@@ -96,7 +100,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
     ],
     comparison: {
       intro:
-        "The same business website, built four ways. Agency and DIY figures are typical market prices, not quotes. [DEMO: check these against current offers.]",
+        "The same business website, built four ways. Agency and DIY figures are typical market ranges, not quotes.",
       rows: [
         {
           option: "DIY website builder",
@@ -135,12 +139,20 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { title: "Timeline", text: "An urgent launch adds 20%, because other work has to move." },
     ],
     example: {
-      title: "A 10-page website for a clinic [DEMO]",
-      brief: "Replace with a real project: who it was for, what they needed and what it cost.",
-      scope: ["10 pages on WordPress from a template", "Appointment enquiry form", "Google Maps and reviews", "Basic SEO and analytics"],
-      hours: [40, 50],
-      weeks: [3, 3],
-      outcome: "[DEMO] Launched in three weeks; enquiries now arrive through the site instead of phone calls.",
+      title: "A school website: The Future Scholars' Academy",
+      brief:
+        "A CBSE school in Baduria, West Bengal, needed one site for parents choosing a school and for the board's mandatory disclosures, with notices and events kept up to date by the school itself.",
+      scope: [
+        "A custom WordPress theme in the school's colours, without a page builder",
+        "Pages for the school, staff, facilities, curriculum and admissions, with a downloadable brochure",
+        "Mandatory disclosure and document pages for CBSE",
+        "A notice board, events and careers, with call and enquiry buttons on every page",
+      ],
+      hours: [60, 70],
+      weeks: [4, 5],
+      outcome:
+        "The school publishes its own notices, events and disclosures, and parents reach admissions in a tap from any page.",
+      caseStudy: "the-future-scholars-academy",
     },
     faqs: [
       {
@@ -159,6 +171,11 @@ const ALL_COST_GUIDES: CostGuide[] = [
           "Yes: domain, hosting and email, usually ₹5,000–₹15,000 a year in total. Updates and support are optional and billed monthly.",
       },
       {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting or store, with checks after launch, at no extra cost.",
+      },
+      {
         question: "Is a freelancer cheaper than an agency?",
         answer:
           "Usually, because there's no account manager or team overhead. The trade-off is capacity: one person can take on fewer projects at a time.",
@@ -174,7 +191,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   {
     slug: "shopify-store",
     draft: true,
-    updated: "2026-11-01",
+    updated: "2026-12-15",
     type: "E-commerce · Shopify",
     title: "Shopify Store Development Cost in India",
     seoTitle: "Shopify Website Development Cost in India (₹ Price Guide)",
@@ -204,8 +221,9 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     runningCosts: [
-      { item: "Shopify plan", cost: "About ₹1,500–₹5,600 a month", note: "[DEMO] Basic to Grow, billed yearly; check Shopify's current India pricing" },
-      { item: "Payment gateway", cost: "About 2% per order", note: "[DEMO] Razorpay, PayU or similar; Shopify may add its own fee on top" },
+      { item: "Shopify plan", cost: "₹1,499–₹5,599 a month, plus GST", note: "Basic to Grow, billed yearly (₹1,994–₹7,447 billed monthly). Check Shopify's India pricing for today's rates" },
+      { item: "Payment gateway", cost: "About 2% per order, plus GST", note: "Razorpay's standard rate; PayU and others are similar" },
+      { item: "Shopify's gateway fee", cost: "2% on Basic, 1% on Grow", note: "Shopify Payments isn't available in India, so Shopify adds this on top. Cash on delivery is exempt" },
       { item: "Apps", cost: "₹0–₹5,000 a month", note: "Reviews, WhatsApp, subscriptions; many have free plans" },
       { item: "Premium theme", cost: "$0–$400 once", note: "Free themes work well for many stores" },
       { item: "Domain", cost: "₹800–₹1,500 a year", note: "Bought through Shopify or any registrar" },
@@ -217,12 +235,19 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { title: "Moving from another platform", text: "Products, customers and orders from WooCommerce or another store need importing and checking." },
     ],
     example: {
-      title: "A fashion store with 120 products [DEMO]",
-      brief: "Replace with a real Shopify project, and link its case study below.",
-      scope: ["Premium theme with custom homepage sections", "120 products with size variants", "Razorpay and Shiprocket", "WhatsApp order updates"],
-      hours: [70, 85],
-      weeks: [4, 5],
-      outcome: "[DEMO] Live in five weeks, with orders and shipping handled in one dashboard.",
+      title: "A store with a B2B side: Nivshakti Bioenergy",
+      brief:
+        "A maker of bio-organic farm inputs since 2003 needed one store for two buyers: farmers ordering for their crops, and dealers and brands asking for bulk prices and manufacturing.",
+      scope: [
+        "A custom Liquid theme with scroll animation",
+        "Product pages that answer a farmer's questions: what it is, what it does, when and on which crops",
+        "Bulk-price enquiries on every product, plus B2B and careers pages with their own forms",
+        "Cash on delivery, and a wishlist built into the theme instead of a paid app",
+      ],
+      hours: [100, 130],
+      weeks: [6, 8],
+      outcome: "Farmers order online, dealers and partners enquire separately, and mobile load time fell from 3.9s to 1.8s.",
+      caseStudy: "nivshakti",
     },
     faqs: [
       {
@@ -233,12 +258,17 @@ const ALL_COST_GUIDES: CostGuide[] = [
       {
         question: "Does Shopify charge extra transaction fees in India?",
         answer:
-          "[DEMO: confirm current rules] Shopify can add a fee when you use a third-party gateway, on top of the gateway's own charge. Check Shopify's pricing page for the plan you choose.",
+          "Yes. Shopify Payments isn't available in India, so you use a gateway such as Razorpay, and Shopify adds its own fee on top: 2% of each order on Basic, 1% on Grow and 0.6% on Advanced at the time of writing. Cash on delivery orders don't attract it.",
       },
       {
         question: "How much does Shopify theme customisation cost?",
         answer:
           "Small changes such as colours, fonts and section order take a few hours. A new custom section usually takes 4–12 hours, depending on how interactive it is.",
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting or store, with checks after launch, at no extra cost.",
       },
       {
         question: "Shopify or WooCommerce: which is cheaper?",
@@ -255,8 +285,8 @@ const ALL_COST_GUIDES: CostGuide[] = [
   ========================================================= */
   {
     slug: "wordpress-website",
-    draft: true,
-    updated: "2026-11-01",
+    draft: false,
+    updated: "2026-12-15",
     type: "Websites · WordPress",
     title: "WordPress Website Cost in India",
     seoTitle: "WordPress Website Cost in India: Theme, Custom & Headless",
@@ -299,12 +329,19 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { title: "Headless", text: "A separate front end costs more to build but loads faster and is harder to break." },
     ],
     example: {
-      title: "A custom block theme for a consultancy [DEMO]",
-      brief: "Replace with a real WordPress project. Link the Tailwind block theme once it ships.",
-      scope: ["12 pages on a custom block theme", "8 custom blocks", "Case study post type", "Contact form with CRM integration"],
-      hours: [60, 75],
-      weeks: [5, 6],
-      outcome: "[DEMO] The team now publishes new pages themselves, without a developer.",
+      title: "A brand website: Metro Gold",
+      brief:
+        "One of Kolkata's best-known bakery brands, baking since 2004, needed a site that shows its whole range, tells its story of hygiene and quality, and makes getting in touch easy.",
+      scope: [
+        "A custom WordPress theme with GSAP animation",
+        "Products as their own content type, so every bread and bun has a page and the range grows without code",
+        "About, gallery, CSR, media and events, careers and blog sections",
+        "reCAPTCHA-protected forms, WhatsApp on every page, Mailjet email and Cloudflare in front",
+      ],
+      hours: [80, 95],
+      weeks: [6, 7],
+      outcome: "The team adds products and news themselves, and mobile load time fell from 5.1s to 2.0s.",
+      caseStudy: "metro-gold",
     },
     faqs: [
       {
@@ -323,6 +360,11 @@ const ALL_COST_GUIDES: CostGuide[] = [
           "WordPress stays as the editor, and a separate Next.js site shows the pages. It's worth it when speed, security or a custom front end matter more than plugin-based features.",
       },
       {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting or store, with checks after launch, at no extra cost.",
+      },
+      {
         question: "How long does it take to build a WordPress website?",
         answer: "Two to four weeks on a theme, four to seven for a custom design, mostly depending on how quickly content is ready.",
       },
@@ -337,7 +379,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   {
     slug: "saas-mvp",
     draft: true,
-    updated: "2026-11-01",
+    updated: "2026-12-15",
     type: "Web apps · Next.js",
     title: "SaaS MVP Development Cost",
     seoTitle: "SaaS MVP Development Cost: Next.js Build Prices & Timeline",
@@ -371,7 +413,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { item: "Database", cost: "$0–$25 a month", note: "Managed Postgres or MySQL, such as Neon or Supabase" },
       { item: "Sign-in", cost: "$0–$25 a month", note: "Built in, or a service such as Clerk" },
       { item: "Email", cost: "$0–$20 a month", note: "Transactional email for sign-ups and receipts" },
-      { item: "Payments", cost: "About 3% per payment", note: "[DEMO] Stripe's standard card fee; varies by country" },
+      { item: "Payments", cost: "2.9% + 30¢ per card payment", note: "Stripe's standard US rate; international cards and currency conversion cost more" },
       { item: "AI API usage", cost: "Varies with use", note: "Often a few cents per user per day; cache and cap it" },
     ],
     drivers: [
@@ -382,12 +424,19 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { title: "AI features", text: "Calling an LLM is quick; making the results reliable, safe and affordable is the work." },
     ],
     example: {
-      title: "A booking SaaS for coaches [DEMO]",
-      brief: "Replace with a real Next.js project, or a well-documented personal build such as the cost estimator.",
-      scope: ["Next.js App Router with Postgres", "Accounts and Stripe subscriptions", "Calendar booking with email reminders", "Admin dashboard"],
-      hours: [180, 220],
-      weeks: [8, 10],
-      outcome: "[DEMO] First paying customers within a month of launch.",
+      title: "A website audit tool: StudioLNC",
+      brief:
+        "The first product of the studio I founded: paste a URL and get a report on a website's performance, accessibility, SEO, security, and UX and conversion, in a few minutes.",
+      scope: [
+        "A crawler that checks any site, whether it runs on WordPress, Shopify, Next.js or a custom CMS",
+        "Reports with a health score, the top issues and how to fix each one",
+        "Shareable reports that can be re-scanned to track progress",
+        "The StudioLNC website, in Next.js on Netlify",
+      ],
+      hours: [200, 260],
+      weeks: [10, 12],
+      outcome: "Live and free to use at studiolnc.dev, with more tools being built on the same base.",
+      caseStudy: "studiolnc",
     },
     faqs: [
       {
@@ -419,7 +468,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   {
     slug: "headless-wordpress",
     draft: true,
-    updated: "2026-11-01",
+    updated: "2026-12-15",
     type: "WordPress · Next.js",
     title: "Headless WordPress Development Cost",
     seoTitle: "Headless WordPress Development Cost (Next.js) in 2026",
@@ -462,11 +511,12 @@ const ALL_COST_GUIDES: CostGuide[] = [
     ],
     example: {
       title: "pradipta.online (this website)",
-      brief: "A headless WordPress site with a Next.js front end, built from the free headless starter. [DEMO: add the real hours.]",
-      scope: ["WordPress for posts, case studies and form records", "Next.js 16 front end on Netlify", "Instant updates on publish", "An AI cost estimator"],
+      brief: "A headless WordPress site with a Next.js front end, built from my free Headless WordPress Starter.",
+      scope: ["WordPress for posts, case studies, comics and form records", "A Next.js 16 front end on Netlify", "Pages that refresh themselves after each edit", "An AI cost estimator and consultation booking"],
       hours: [120, 160],
       weeks: [6, 8],
-      outcome: "[DEMO] Add real results: page speed scores, launch date, what changed.",
+      outcome:
+        "Everything is edited in WordPress and appears on the site within minutes, while WordPress itself stays private behind a locked REST API.",
     },
     faqs: [
       {
@@ -498,7 +548,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   {
     slug: "wordpress-to-shopify-migration",
     draft: true,
-    updated: "2026-11-01",
+    updated: "2026-12-15",
     type: "E-commerce · Migration",
     title: "WordPress to Shopify Migration Cost",
     seoTitle: "WordPress (WooCommerce) to Shopify Migration Cost",
@@ -528,10 +578,10 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     runningCosts: [
-      { item: "Shopify plan", cost: "About ₹1,500–₹5,600 a month", note: "[DEMO] Replaces your WordPress hosting; check current pricing" },
+      { item: "Shopify plan", cost: "₹1,499–₹5,599 a month, plus GST", note: "Basic to Grow, billed yearly; replaces your WordPress hosting" },
       { item: "Apps", cost: "₹0–₹5,000 a month", note: "Often replacing WooCommerce plugins you paid for yearly" },
       { item: "Migration app (optional)", cost: "$0–$200 once", note: "For large catalogues and order history" },
-      { item: "Payment gateway", cost: "About 2% per order", note: "[DEMO] Same as before, plus any Shopify fee" },
+      { item: "Payment gateway", cost: "About 2% per order, plus GST", note: "As before, plus Shopify's 2% (Basic) or 1% (Grow) fee on outside gateways; cash on delivery is exempt" },
     ],
     drivers: [
       { title: "Catalogue size and variants", text: "Clean data moves quickly; messy variants and attributes need tidying first." },
@@ -540,12 +590,13 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { title: "Custom WooCommerce features", text: "Anything built in custom code needs a Shopify app or a custom section." },
     ],
     example: {
-      title: "A WooCommerce store moved to Shopify [DEMO]",
-      brief: "Replace with a real migration and its before-and-after numbers.",
-      scope: ["400 products with variants", "2,000 customers", "Over 500 redirects", "Theme customised to match the old design"],
+      title: "A typical mid-sized migration (illustration)",
+      brief:
+        "Not a past project: this is the scope most mid-sized WooCommerce stores bring, and what it costs to move one.",
+      scope: ["About 400 products with variants", "About 2,000 customers", "500+ old URLs redirected", "A Shopify theme customised to match the old design"],
       hours: [70, 90],
       weeks: [4, 5],
-      outcome: "[DEMO] No drop in search traffic after launch, and lower monthly upkeep.",
+      outcome: "What you'd get: the same catalogue and customers on Shopify, with every old address redirected so search rankings carry over.",
     },
     faqs: [
       {

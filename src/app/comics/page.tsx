@@ -30,13 +30,14 @@ export default async function ComicsPage() {
         ====================================================== */}
 
         <section className="blog-hero">
-          <span data-reveal="fade-up" className="eyebrow">
-            Comics
-          </span>
-
-          <h1 data-split="words" className="blog-hero-title">
-            Web development, drawn honestly.
+          {/* The h1 says what's here, for search; the headline under it is display copy. */}
+          <h1 data-reveal="fade-up" className="eyebrow normal-case">
+            Comics: Web Development Comic Strips by Pradipta Das
           </h1>
+
+          <p data-split="words" className="blog-hero-title">
+            Web development, drawn honestly.
+          </p>
 
           <div data-reveal="fade-up" className="blog-hero-meta">
             <p className="body-copy max-w-[520px]">

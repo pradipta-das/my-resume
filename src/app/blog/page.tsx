@@ -78,13 +78,16 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
         ====================================================== */}
 
         <section className="blog-hero">
-          <span data-reveal="fade-up" className="eyebrow">
-            The Journal
-          </span>
-
-          <h1 data-split="words" className="blog-hero-title">
-            {category ? `Writing on ${category.name}.` : "Ideas, lessons and notes from building for the web."}
+          {/* The h1 says what's here, for search; the headline under it is display copy. */}
+          <h1 data-reveal="fade-up" className="eyebrow normal-case">
+            {category
+              ? `The Journal: ${category.name} Articles`
+              : "The Journal: A Web Development Blog on WordPress, Shopify & Next.js"}
           </h1>
+
+          <p data-split="words" className="blog-hero-title">
+            {category ? `Writing on ${category.name}.` : "Ideas, lessons and notes from building for the web."}
+          </p>
 
           <div data-reveal="fade-up" className="blog-hero-meta">
             <p className="body-copy max-w-[520px]">

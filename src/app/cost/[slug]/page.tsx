@@ -152,10 +152,10 @@ export default async function CostGuidePage({ params }: Props) {
         {guide.draft && (
           <section className="resource-download">
             <div>
-              <p className="resource-download-title">Draft with demo figures.</p>
+              <p className="resource-download-title">Draft, ready to check.</p>
               <p className="resource-download-note">
-                Hidden from search engines and the site&apos;s links. Replace the demo content in
-                lib/cost-guides.ts, then set draft to false to publish it.
+                Hidden from search engines and the site&apos;s links. Check the example&apos;s hours and the
+                running costs in lib/cost-guides.ts, then set draft to false to publish it.
               </p>
             </div>
           </section>
@@ -184,7 +184,7 @@ export default async function CostGuidePage({ params }: Props) {
             </nav>
           </aside>
 
-          <article className="post-content legal-content">
+          <article className="post-content legal-content cost-guide-content">
             <section id="prices">
               <h2>Prices at a glance</h2>
               <p>
@@ -334,7 +334,7 @@ export default async function CostGuidePage({ params }: Props) {
         ====================================================== */}
 
         {related.length > 0 && (
-          <ul data-reveal="stagger" className="resource-grid">
+          <ul data-reveal="stagger" className={related.length === 2 ? "resource-grid is-pair" : "resource-grid"}>
             {related.map((item) => (
               <li key={item.slug}>
                 <Link href={`/cost/${item.slug}`} className="resource-card">

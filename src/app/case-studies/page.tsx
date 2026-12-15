@@ -30,13 +30,14 @@ export default async function CaseStudiesPage() {
         ====================================================== */}
 
         <section className="blog-hero">
-          <span data-reveal="fade-up" className="eyebrow">
-            Case Studies
-          </span>
-
-          <h1 data-split="words" className="blog-hero-title">
-            Work I&apos;m proud of, and the thinking behind it.
+          {/* The h1 says what's here, for search; the headline under it is display copy. */}
+          <h1 data-reveal="fade-up" className="eyebrow normal-case">
+            Case Studies: WordPress, Shopify &amp; Next.js Website Projects
           </h1>
+
+          <p data-split="words" className="blog-hero-title">
+            Work I&apos;m proud of, and the thinking behind it.
+          </p>
 
           <div data-reveal="fade-up" className="blog-hero-meta">
             <p className="body-copy max-w-[520px]">

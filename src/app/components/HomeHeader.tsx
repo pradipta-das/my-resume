@@ -6,6 +6,7 @@ import Link from "next/link";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Book Free Consultation", href: "/free-consultation" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "The Journal", href: "/blog" },

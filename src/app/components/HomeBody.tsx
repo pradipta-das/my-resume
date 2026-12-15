@@ -227,7 +227,7 @@ export default function HomeBody() {
 
         <p data-reveal="fade-up" className="hero-deck">
           The founder of StudioLNC, and a consultant and contract developer for Granicus since 2012, has built WordPress,
-          Shopify and Next.js websites for clients in India, the US, the UK, Canada and Australia. The method
+          Shopify and Next.js websites from Kolkata for clients in India, the US, the UK, Canada and Australia. The method
           hasn&apos;t changed: listen first, build second.
         </p>
 

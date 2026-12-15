@@ -6,6 +6,7 @@ import { getCaseStudies } from "./lib/case-studies";
 import { getComics } from "./lib/comic-strips";
 import { RESOURCES } from "./lib/resources";
 import { PUBLISHED_COST_GUIDES } from "./lib/cost-guides";
+import { SERVICES } from "./lib/services";
 import { withBuildFallback } from "./lib/build-fallback";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -81,12 +82,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
 
-    /* {
+    {
       url: "https://pradipta.online/services",
       changeFrequency: "monthly" as const,
       priority: 0.9,
-    },*/
+    },
   ];
+
+  const servicePages = SERVICES.map((service) => ({
+    url: `https://pradipta.online/services/${service.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
 
   const blogPages = posts.map((post) => ({
     url: `https://pradipta.online/blog/${post.slug}`,
@@ -130,6 +137,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
+    ...servicePages,
     ...costGuidePages,
     ...caseStudyPages,
     ...resourcePages,

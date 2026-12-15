@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   // Absolute: the layout's "| Pradipta Das" suffix would repeat the name.
   title: { absolute: "About Pradipta Das | Consulting Developer & Technical Architect" },
   description:
-    "Pradipta Das, consulting developer and technical architect with 18+ years' experience building fast, findable websites with WordPress, Shopify and Next.js.",
+    "Pradipta Das, a Kolkata-based consulting developer and technical architect with 18+ years' experience building fast, findable websites with WordPress, Shopify and Next.js.",
   alternates: pageAlternates("/about"),
   openGraph: pageOpenGraph("/about"),
 };
@@ -72,6 +72,7 @@ const jsonLd = {
     url: siteConfig.url,
     image: `${siteConfig.url}/img-5.png`,
     jobTitle: "Consulting Developer & Technical Architect",
+    homeLocation: { "@type": "Place", name: "Kolkata, West Bengal, India" },
     knowsAbout: ["Web development", "Next.js", "React", "WordPress", "Shopify", "Technical SEO", "Web performance", "UX design"],
   },
 };
@@ -156,8 +157,8 @@ export default async function AboutPage() {
                 the parts everybody sees actually work.
               </p>
               <p>
-                I work directly with founders and business owners, and quietly alongside agencies who need a
-                dependable developer on the team, from India to the US, the UK, Canada and Australia. Either way,
+                I work from Kolkata, directly with founders and business owners, and quietly alongside agencies
+                who need a dependable developer on the team, from India to the US, the UK, Canada and Australia. Either way,
                 you talk to me, not an account manager.
               </p>
               <p>
