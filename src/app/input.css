@@ -104,9 +104,9 @@
         transform: scale(.75); /* scale-75 */
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
         .mobile-menu-toggle {
-            display: none; /* lg:hidden */
+            display: none; /* xl:hidden, with .site-nav */
         }
     }
 
@@ -146,7 +146,7 @@
         transition: opacity 300ms ease-in-out;
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
         .mobile-menu-overlay {
             display: none;
         }
@@ -182,7 +182,7 @@
         transition-timing-function: cubic-bezier(0.77,0,0.175,1);
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
         .mobile-menu {
             display: none;
         }
@@ -271,10 +271,12 @@
 
     /* Six links need the room of a desktop screen; below that the menu
        button takes over (see the mobile menu above). */
+    /* Nine links need 1280px to sit on one line; below that, the menu
+       button (see .mobile-menu-toggle) takes over. */
     .site-nav {
         @apply hidden items-center;
-        @apply lg:flex lg:gap-7;
-        @apply xl:gap-10;
+        @apply xl:flex xl:gap-7;
+        @apply 2xl:gap-10;
     }
 
     .site-nav a {

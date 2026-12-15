@@ -69,6 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
+      url: "https://pradipta.online/cost",
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+
+    {
       url: "https://pradipta.online/privacy-policy",
       lastModified: new Date("2026-10-29"),
       changeFrequency: "yearly" as const,

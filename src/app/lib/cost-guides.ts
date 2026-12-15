@@ -47,8 +47,9 @@ export type CostGuide = {
   // Prices are shown in each, the first being the guide's main market.
   currencies: Currency[];
   options: CostOption[];
-  // Optional: how other ways of getting the same thing compare.
-  comparison?: { intro: string; rows: { option: string; price: string; suits: string }[] };
+  // Optional: how other ways of getting the same thing compare. The title
+  // defaults to "Freelancer, agency or DIY".
+  comparison?: { title?: string; intro: string; rows: { option: string; price: string; suits: string }[] };
   runningCosts: { item: string; cost: string; note: string }[];
   drivers: { title: string; text: string }[];
   example: { title: string; brief: string; scope: string[]; hours: Hours; weeks: Hours; outcome: string; caseStudy?: string };
@@ -68,7 +69,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   ========================================================= */
   {
     slug: "website-india",
-    draft: true,
+    draft: false,
     updated: "2026-12-15",
     type: "Websites · India",
     title: "Website Development Cost in India",
@@ -182,7 +183,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "Business Website", technology: "WordPress", country: "India" },
-    related: ["wordpress-website", "shopify-store"],
+    related: ["wordpress-website", "website-redesign", "shopify-store"],
   },
 
   /* =========================================================
@@ -190,7 +191,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   ========================================================= */
   {
     slug: "shopify-store",
-    draft: true,
+    draft: false,
     updated: "2026-12-15",
     type: "E-commerce · Shopify",
     title: "Shopify Store Development Cost in India",
@@ -277,7 +278,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "E-commerce", technology: "Shopify", country: "India" },
-    related: ["wordpress-to-shopify-migration", "website-india"],
+    related: ["ecommerce-website-india", "wordpress-to-shopify-migration", "website-india"],
   },
 
   /* =========================================================
@@ -370,7 +371,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "Business Website", technology: "WordPress", country: "India" },
-    related: ["headless-wordpress", "website-india"],
+    related: ["headless-wordpress", "membership-website", "website-india"],
   },
 
   /* =========================================================
@@ -378,7 +379,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   ========================================================= */
   {
     slug: "saas-mvp",
-    draft: true,
+    draft: false,
     updated: "2026-12-15",
     type: "Web apps · Next.js",
     title: "SaaS MVP Development Cost",
@@ -459,7 +460,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "SaaS / Web Application", technology: "Next.js / React" },
-    related: ["headless-wordpress"],
+    related: ["marketplace-mvp", "nextjs-website", "headless-wordpress"],
   },
 
   /* =========================================================
@@ -467,7 +468,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   ========================================================= */
   {
     slug: "headless-wordpress",
-    draft: true,
+    draft: false,
     updated: "2026-12-15",
     type: "WordPress · Next.js",
     title: "Headless WordPress Development Cost",
@@ -539,7 +540,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "Business Website", technology: "Next.js / React" },
-    related: ["wordpress-website", "saas-mvp"],
+    related: ["wordpress-website", "nextjs-website", "saas-mvp"],
   },
 
   /* =========================================================
@@ -547,7 +548,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
   ========================================================= */
   {
     slug: "wordpress-to-shopify-migration",
-    draft: true,
+    draft: false,
     updated: "2026-12-15",
     type: "E-commerce · Migration",
     title: "WordPress to Shopify Migration Cost",
@@ -619,8 +620,546 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "E-commerce", project_action: "Moving from another platform", technology: "Shopify" },
-    related: ["shopify-store", "wordpress-website"],
+    related: ["shopify-store", "ecommerce-website-india", "wordpress-website"],
   },
+  /* =========================================================
+     E-COMMERCE WEBSITE COST IN INDIA
+  ========================================================= */
+  {
+    slug: "ecommerce-website-india",
+    draft: false,
+    updated: "2026-12-15",
+    type: "E-commerce · India",
+    title: "E-commerce Website Cost in India",
+    seoTitle: "E-commerce Website Cost in India: Shopify vs WooCommerce (₹)",
+    description:
+      "What an online store costs in India in 2026: Shopify and WooCommerce build prices in ₹ and $, monthly fees, payment gateway charges and what changes the price.",
+    answer:
+      "An online store in India costs {1} to set up on Shopify with a ready-made theme, {2} for a full store on Shopify or WooCommerce, and {3} with custom features such as B2B pricing or subscriptions. Then add the platform, gateway and app fees.",
+    currencies: ["INR", "USD"],
+    options: [
+      {
+        name: "Shopify store setup",
+        includes: "A ready-made theme set up with your brand, up to 50 products, payments and shipping",
+        hours: [25, 45],
+        weeks: [1, 3],
+      },
+      {
+        name: "Full store, Shopify or WooCommerce",
+        includes: "Customised theme, product filters, reviews, shipping and marketing integrations",
+        hours: PROJECT_HOURS.ecommerce.hours,
+        weeks: [3, 6],
+      },
+      {
+        name: "Store with custom features",
+        includes: "B2B or bulk pricing, subscriptions, custom sections and data moved from an old store",
+        hours: plus(PROJECT_HOURS.ecommerce.hours, ADDITION_HOURS.contentMigration.hours),
+        weeks: [5, 9],
+      },
+    ],
+    comparison: {
+      title: "Shopify or WooCommerce",
+      intro: "The two platforms most Indian stores choose between, side by side.",
+      rows: [
+        {
+          option: "Shopify",
+          price: "₹1,499–₹5,599 a month, plus GST, and gateway fees",
+          suits: "Stores that want reliable checkout and no server to look after",
+        },
+        {
+          option: "WooCommerce (WordPress)",
+          price: "₹3,000–₹12,000 a year in hosting, plus paid extensions",
+          suits: "Stores that need WordPress's flexibility or already run their content there",
+        },
+      ],
+    },
+    runningCosts: [
+      { item: "Shopify plan (Shopify only)", cost: "₹1,499–₹5,599 a month, plus GST", note: "Basic to Grow, billed yearly; check Shopify's India pricing for today's rates" },
+      { item: "Hosting (WooCommerce only)", cost: "₹3,000–₹12,000 a year", note: "A store needs better hosting than a brochure site" },
+      { item: "Payment gateway", cost: "About 2% per order, plus GST", note: "Razorpay's standard rate. On Shopify, add Shopify's 2% (Basic) or 1% (Grow) fee; cash on delivery is exempt" },
+      { item: "Apps or extensions", cost: "₹0–₹5,000 a month", note: "Reviews, WhatsApp, subscriptions; many have free plans" },
+      { item: "Domain", cost: "₹800–₹1,500 a year", note: "Any registrar" },
+    ],
+    drivers: [
+      { title: "Platform", text: "Shopify costs more each month and less to look after; WooCommerce is the reverse." },
+      { title: "Catalogue", text: "Ten products are quick to add; hundreds need an import, variants and clean collections." },
+      { title: "Buyers", text: "Selling to businesses as well as shoppers adds bulk pricing, enquiry forms or a separate B2B area." },
+      { title: "Integrations", text: "Shipping (Shiprocket, Delhivery), WhatsApp, accounting and marketing tools each add time." },
+      { title: "Timeline", text: "An urgent launch adds 20%, because other work has to move." },
+    ],
+    example: {
+      title: "A store for farmers and dealers: Nivshakti Bioenergy",
+      brief:
+        "A maker of bio-organic farm inputs needed to sell to farmers online and take bulk and manufacturing enquiries from dealers and brands, from the same store.",
+      scope: [
+        "Shopify with a custom Liquid theme",
+        "Product pages written around a farmer's questions",
+        "Bulk-price enquiries on every product, and B2B and careers pages",
+        "Cash on delivery, and a wishlist without a paid app",
+      ],
+      hours: [100, 130],
+      weeks: [6, 8],
+      outcome: "Retail orders and B2B enquiries arrive separately, and mobile load time fell from 3.9s to 1.8s.",
+      caseStudy: "nivshakti",
+    },
+    faqs: [
+      {
+        question: "How much does an e-commerce website cost in India?",
+        answer:
+          "With me, {2} for a full store on Shopify or WooCommerce, or {1} for a Shopify store on a ready-made theme. Add the platform's monthly fee (Shopify) or hosting (WooCommerce), and your payment gateway's charges.",
+      },
+      {
+        question: "Shopify or WooCommerce for a store in India?",
+        answer:
+          "Shopify if you want to sell without looking after a server; WooCommerce if you need WordPress's flexibility or already have a WordPress site. Shopify adds its own fee on outside payment gateways in India, which matters at high volumes.",
+      },
+      {
+        question: "Can I take cash on delivery?",
+        answer: "Yes, on both. On Shopify, cash on delivery orders don't attract Shopify's extra gateway fee.",
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished store from development to your live store or hosting, with checks after launch, at no extra cost.",
+      },
+    ],
+    estimator: { project_type: "E-commerce", country: "India" },
+    related: ["shopify-store", "wordpress-to-shopify-migration"],
+  },
+
+  /* =========================================================
+     NEXT.JS WEBSITE DEVELOPMENT COST
+  ========================================================= */
+  {
+    slug: "nextjs-website",
+    draft: false,
+    updated: "2026-12-15",
+    type: "Websites · Next.js",
+    title: "Next.js Website Development Cost",
+    seoTitle: "Next.js Website Development Cost: Prices, Hosting & Timeline",
+    description:
+      "What a Next.js website costs to build in 2026: prices by scope in $ and ₹, hosting and CMS costs, and when Next.js is worth it over WordPress.",
+    answer:
+      "A Next.js website costs {1} for a small site or landing pages, {2} for a company website with content your team can edit, and {3} when it also needs app features such as accounts or a dashboard.",
+    currencies: ["USD", "INR"],
+    options: [
+      {
+        name: "Small site or landing pages",
+        includes: "Up to 5 pages, a custom design, forms, SEO and fast hosting",
+        hours: [30, 60],
+        weeks: [2, 4],
+      },
+      {
+        name: "Company website with a CMS",
+        includes: "6–15 pages, content edited in WordPress or another CMS, structured data and share images",
+        hours: [80, 140],
+        weeks: [5, 9],
+      },
+      {
+        name: "Website with app features",
+        includes: "A company website plus sign-in, a dashboard or tools your visitors use",
+        hours: plus([80, 140], [60, 120]),
+        weeks: [8, 14],
+      },
+    ],
+    runningCosts: [
+      { item: "Hosting", cost: "$0–$20 a month", note: "Netlify or Vercel; free tiers suit most small sites" },
+      { item: "CMS", cost: "$0–$30 a month", note: "WordPress hosting for a headless setup, or a hosted CMS's free tier" },
+      { item: "Forms and email", cost: "$0–$15 a month", note: "Transactional email for form notifications" },
+      { item: "Domain", cost: "$10–$20 a year", note: "Any registrar" },
+    ],
+    drivers: [
+      { title: "Content editing", text: "A site you edit in code is cheapest; one your team edits in a CMS needs the CMS wired in." },
+      { title: "Number of layouts", text: "Pages that share a few layouts cost far less than pages that are each different." },
+      { title: "App features", text: "Sign-in, dashboards and tools are application work, priced more like a web app than a website." },
+      { title: "Animation", text: "Scroll effects and transitions add polish and hours; keep them where they help." },
+    ],
+    example: {
+      title: "A studio website and tool: StudioLNC",
+      brief:
+        "The web development studio I founded needed a website and its first product, a free website audit that anyone can run on their own site.",
+      scope: [
+        "The StudioLNC website, in Next.js on Netlify",
+        "A website audit covering performance, accessibility, SEO, security, and UX",
+        "Reports with a health score, the top issues and how to fix each one",
+        "Shareable reports that can be re-scanned",
+      ],
+      hours: [200, 260],
+      weeks: [10, 12],
+      outcome: "Live and free to use at studiolnc.dev, with more tools being built on the same base.",
+      caseStudy: "studiolnc",
+    },
+    faqs: [
+      {
+        question: "How much does a Next.js website cost?",
+        answer:
+          "With me, {2} for a company website your team can edit, or {1} for a small site. Hosting is often free at first on Netlify or Vercel.",
+      },
+      {
+        question: "Is Next.js more expensive than WordPress?",
+        answer:
+          "Usually a little, because the front end is built from scratch. It pays off when speed, search performance or app-like features matter; for a simple brochure site, WordPress is often enough.",
+      },
+      {
+        question: "Can my team edit a Next.js website?",
+        answer:
+          "Yes, when it's connected to a CMS. Headless WordPress is a common choice: your team edits in WordPress, and the Next.js site shows the pages.",
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting, with checks after launch, at no extra cost.",
+      },
+    ],
+    estimator: { project_type: "Business Website", technology: "Next.js / React" },
+    related: ["headless-wordpress", "saas-mvp"],
+  },
+
+  /* =========================================================
+     MEMBERSHIP WEBSITE COST
+  ========================================================= */
+  {
+    slug: "membership-website",
+    draft: false,
+    updated: "2026-12-15",
+    type: "Websites · Membership",
+    title: "Membership Website Cost",
+    seoTitle: "Membership Website Cost: WordPress Prices in ₹ and $",
+    description:
+      "What a membership website costs to build on WordPress: members-only content, registration and approvals, paid plans and communities, with running costs.",
+    answer:
+      "A membership website on WordPress costs {1} for members-only content, {2} with registration, approvals and paid plans, and {3} for a community with profiles and discussions.",
+    currencies: ["INR", "USD"],
+    options: [
+      {
+        name: "Members-only content",
+        includes: "Sign-up and login, pages and posts locked to members, and a simple account page",
+        hours: [40, 70],
+        weeks: [2, 4],
+      },
+      {
+        name: "Registration, approvals and plans",
+        includes: "Application or approval steps, membership levels, payments and member emails",
+        hours: PROJECT_HOURS.membership.hours,
+        weeks: [4, 8],
+      },
+      {
+        name: "Community",
+        includes: "Everything above, plus member profiles, a directory and discussions",
+        hours: plus(PROJECT_HOURS.membership.hours, [30, 60]),
+        weeks: [6, 11],
+      },
+    ],
+    runningCosts: [
+      { item: "Hosting", cost: "₹6,000–₹18,000 a year", note: "Logged-in members can't be served from a simple cache, so better hosting pays off" },
+      { item: "Membership plugins", cost: "₹0–₹20,000 a year", note: "Registration, membership and community plugins; free versions cover simple sites" },
+      { item: "Payment gateway", cost: "About 2% per payment, plus GST", note: "Razorpay's standard rate in India; Stripe abroad" },
+      { item: "Email", cost: "₹0–₹2,000 a month", note: "Sign-up, approval and renewal emails at volume" },
+    ],
+    drivers: [
+      { title: "Who gets in", text: "Open sign-up is simplest; applications, reviews and approvals add steps and emails." },
+      { title: "Paid plans", text: "Free membership is quick; levels, renewals and payment failures take longer." },
+      { title: "Community features", text: "Profiles, directories and discussions need moderation tools as well as pages." },
+      { title: "Privacy", text: "Member data and members-only files must stay private; that shapes hosting and setup." },
+    ],
+    example: {
+      title: "An application-only community: Novus Formulata",
+      brief:
+        "A private wellness ecosystem where visitors don't simply sign up: they learn about it, verify it, and then apply for access, which the team reviews.",
+      scope: [
+        "WordPress with an Elementor Pro build",
+        "Member registration with an access review before approval",
+        "Verification and transparency pages that come before the application",
+        "A route through the site that leads every visitor to learn, verify and then apply",
+      ],
+      hours: [70, 90],
+      weeks: [5, 6],
+      outcome: "Every applicant arrives having read what Novus is and how to verify it, and the team approves each one.",
+      caseStudy: "novus-formulata",
+    },
+    faqs: [
+      {
+        question: "How much does a membership website cost?",
+        answer:
+          "With me, {2} for a site with registration, approvals and paid plans, or {1} for simple members-only content. Add better hosting and any paid membership plugins.",
+      },
+      {
+        question: "Can members pay for their membership?",
+        answer:
+          "Yes: one-off or recurring, through Razorpay in India or Stripe abroad. Renewals, failed payments and cancellations are part of the setup.",
+      },
+      {
+        question: "Can I approve members before they get access?",
+        answer: "Yes. Registrations can wait for your review, with an email to the member when you approve or decline them.",
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting, with checks after launch, at no extra cost.",
+      },
+    ],
+    estimator: { project_type: "Membership / Community", technology: "WordPress" },
+    related: ["wordpress-website", "website-india"],
+  },
+
+  /* =========================================================
+     WEBSITE REDESIGN COST IN INDIA
+  ========================================================= */
+  {
+    slug: "website-redesign",
+    draft: false,
+    updated: "2026-12-15",
+    type: "Websites · Redesign",
+    title: "Website Redesign Cost in India",
+    seoTitle: "Website Redesign Cost in India (2026): Refresh vs Rebuild",
+    description:
+      "What a website redesign costs in India: a refresh, a full redesign or a redesign on a new platform, in ₹ and $, and how to keep your search rankings.",
+    answer:
+      "Redesigning a website in India costs {1} for a refresh on your current platform, {2} for a full redesign with your content moved across, and {3} when it also moves to a new platform.",
+    currencies: ["INR", "USD"],
+    options: [
+      {
+        name: "Refresh",
+        includes: "A new look on your current platform and theme, with your existing pages and content",
+        hours: PROJECT_HOURS.businessTemplate.hours,
+        weeks: [2, 4],
+      },
+      {
+        name: "Full redesign",
+        includes: "A custom design, a better page structure and your content moved and tidied",
+        hours: plus(PROJECT_HOURS.businessCustom.hours, ADDITION_HOURS.contentMigration.hours),
+        weeks: [5, 9],
+      },
+      {
+        name: "Redesign on a new platform",
+        includes: "A full redesign moved to WordPress, Shopify or Next.js, with every old URL redirected",
+        hours: plus(plus(PROJECT_HOURS.businessCustom.hours, ADDITION_HOURS.contentMigration.hours), [10, 20]),
+        weeks: [6, 10],
+      },
+    ],
+    runningCosts: [
+      { item: "Domain", cost: "No change", note: "You keep your domain" },
+      { item: "Hosting", cost: "₹3,000–₹12,000 a year", note: "Often the same host; a redesign is a good time to check it's fast enough" },
+      { item: "Premium theme or plugins", cost: "₹0–₹15,000 a year", note: "Only if the new design needs them" },
+      { item: "Business email", cost: "No change", note: "Email isn't affected by a redesign" },
+    ],
+    drivers: [
+      { title: "Refresh or rebuild", text: "A new look on the same structure is quick; rethinking pages and navigation takes longer and does more." },
+      { title: "Content", text: "Moving pages as they are is quick; rewriting or merging them adds time." },
+      { title: "Platform change", text: "Moving platform adds a content move and a redirect for every old address." },
+      { title: "Search rankings", text: "Keeping URLs, titles and redirects right protects the traffic you already have." },
+    ],
+    example: {
+      title: "A typical business website redesign (illustration)",
+      brief:
+        "Not a past project: the scope most small businesses bring when an old site no longer reflects the business.",
+      scope: [
+        "A custom design for 12 pages, with a simpler menu",
+        "Content moved across and tidied, with old pages merged",
+        "Every old URL redirected to its new address",
+        "Speed and SEO checks before and after launch",
+      ],
+      hours: [70, 90],
+      weeks: [5, 7],
+      outcome: "What you'd get: a site that matches the business today, without losing the search rankings the old one earned.",
+    },
+    faqs: [
+      {
+        question: "How much does a website redesign cost in India?",
+        answer:
+          "With me, {2} for a full redesign with your content moved across, or {1} for a refresh on your current platform.",
+      },
+      {
+        question: "Will a redesign hurt my Google rankings?",
+        answer:
+          "Not if every old URL is kept or redirected, and titles and descriptions carry over. A short dip while Google recrawls is normal.",
+      },
+      {
+        question: "Should I redesign or rebuild?",
+        answer:
+          "If the site is slow, hard to edit or on a platform you've outgrown, rebuild. If it works but looks dated, a refresh is often enough. I'll tell you which on a free call.",
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting, with checks after launch, at no extra cost.",
+      },
+    ],
+    estimator: { project_type: "Business Website", project_action: "Redesigning an existing website", country: "India" },
+    related: ["website-india", "wordpress-website"],
+  },
+
+  /* =========================================================
+     MARKETPLACE MVP DEVELOPMENT COST
+  ========================================================= */
+  {
+    slug: "marketplace-mvp",
+    draft: false,
+    updated: "2026-12-15",
+    type: "Web apps · Marketplace",
+    title: "Marketplace MVP Development Cost",
+    seoTitle: "Marketplace MVP Development Cost: Prices & Timeline (Next.js)",
+    description:
+      "What a two-sided marketplace MVP costs to build with Next.js: prices by scope in $ and ₹, payments to sellers, running costs and how to keep it lean.",
+    answer:
+      "A marketplace MVP costs {1} for a lean version that connects buyers and sellers, {2} with payments, payouts and reviews, and {3} with AI matching or search.",
+    currencies: ["USD", "INR"],
+    options: [
+      {
+        name: "Lean marketplace",
+        includes: "Seller listings, buyer search and enquiries, accounts for both sides, and an admin area",
+        hours: [150, 260],
+        weeks: [6, 10],
+      },
+      {
+        name: "Marketplace with payments",
+        includes: "Checkout, payouts to sellers, commissions, reviews and email notifications",
+        hours: PROJECT_HOURS.marketplace.hours,
+        weeks: [9, 16],
+      },
+      {
+        name: "Marketplace with AI features",
+        includes: "Everything above, plus AI matching, search or listing help built on an LLM API",
+        hours: plus(PROJECT_HOURS.marketplace.hours, ADDITION_HOURS.ai.hours),
+        weeks: [10, 18],
+      },
+    ],
+    runningCosts: [
+      { item: "Hosting", cost: "$0–$20 a month", note: "Vercel or Netlify; free tiers cover early users" },
+      { item: "Database", cost: "$0–$25 a month", note: "Managed Postgres or MySQL" },
+      { item: "Payments", cost: "Card fee plus a payout fee", note: "Paying sellers needs Stripe Connect or Razorpay Route; check their current pricing" },
+      { item: "Email", cost: "$0–$20 a month", note: "Notifications to buyers and sellers" },
+      { item: "AI API usage", cost: "Varies with use", note: "Only with AI features; cache and cap it" },
+    ],
+    drivers: [
+      { title: "Two sides", text: "Every feature needs a buyer's view and a seller's view, which is why marketplaces cost more than single-user apps." },
+      { title: "Money flow", text: "Enquiries only is simplest; taking payments and paying sellers adds onboarding, payouts and refunds." },
+      { title: "Trust", text: "Reviews, verification and moderation make a marketplace usable, and each takes time." },
+      { title: "Search", text: "Simple filters are quick; location, availability or AI matching take longer." },
+    ],
+    example: {
+      title: "A typical services marketplace (illustration)",
+      brief:
+        "Not a past project: the scope most founders bring for a first marketplace connecting customers with local service providers.",
+      scope: [
+        "Next.js with Postgres",
+        "Provider profiles and listings, with an approval step",
+        "Customer search by service and location, and booking requests",
+        "Payments with a commission, payouts to providers, and reviews",
+      ],
+      hours: [260, 340],
+      weeks: [11, 14],
+      outcome: "What you'd get: a working marketplace that real customers and providers can use, ready to learn from.",
+    },
+    faqs: [
+      {
+        question: "How much does it cost to build a marketplace?",
+        answer:
+          "With me, {2} for a marketplace with payments and payouts, or {1} for a lean version that connects buyers and sellers by enquiry. Agencies typically quote several times more for the same scope.",
+      },
+      {
+        question: "How long does a marketplace MVP take?",
+        answer: "Six to ten weeks for a lean version and nine to sixteen with payments, depending on scope and how quickly decisions are made.",
+      },
+      {
+        question: "Should the first version take payments?",
+        answer:
+          "Often not. Starting with enquiries proves people want what's on offer before you build payouts, refunds and disputes.",
+      },
+      {
+        question: "Do I own the code?",
+        answer: "Yes. The code lives in your repository and accounts are set up in your name from the start.",
+      },
+    ],
+    estimator: { project_type: "Marketplace", technology: "Next.js / React" },
+    related: ["saas-mvp", "nextjs-website"],
+  },
+
+  /* =========================================================
+     PORTFOLIO WEBSITE COST
+  ========================================================= */
+  {
+    slug: "portfolio-website",
+    draft: false,
+    updated: "2026-12-15",
+    type: "Websites · Portfolio",
+    title: "Portfolio Website Cost",
+    seoTitle: "Portfolio Website Cost in India: Personal & Professional Sites",
+    description:
+      "What a personal or portfolio website costs in India in 2026: one-page, multi-page and custom-designed sites in ₹ and $, with running costs.",
+    answer:
+      "A portfolio website costs {1} for a one-page site, {2} for a few pages on a template, and {3} with a custom design that's entirely yours.",
+    currencies: ["INR", "USD"],
+    options: [
+      {
+        name: "One-page site",
+        includes: "A single page with your story, work, and a contact form",
+        hours: [8, 15],
+        weeks: [1, 1],
+      },
+      {
+        name: "Portfolio site",
+        includes: "1–5 pages on a template, with a project gallery, a contact form and basic SEO",
+        hours: PROJECT_HOURS.portfolio.hours,
+        weeks: [1, 2],
+      },
+      {
+        name: "Custom-designed portfolio",
+        includes: "A design built around your work, with case study pages and light animation",
+        hours: [35, 60],
+        weeks: [3, 5],
+      },
+    ],
+    runningCosts: [
+      { item: "Domain", cost: "₹800–₹1,500 a year", note: "Your name as a .com or .in" },
+      { item: "Hosting", cost: "₹0–₹6,000 a year", note: "A simple site can run on a free Netlify plan; WordPress needs a host" },
+      { item: "Email", cost: "₹0–₹3,000 a year", note: "An address at your own domain" },
+    ],
+    drivers: [
+      { title: "Template or custom", text: "A template is quick; a custom design makes your work look like nobody else's." },
+      { title: "Projects", text: "Each case study page with its own images and text adds a little time." },
+      { title: "Writing", text: "Having your bio and project text ready keeps it quick; help writing it adds time." },
+      { title: "Animation", text: "Subtle movement is cheap; showpiece effects take longer." },
+    ],
+    example: {
+      title: "A typical professional portfolio (illustration)",
+      brief:
+        "Not a past project: the scope most consultants, designers and freelancers bring for a personal site.",
+      scope: [
+        "Home, about, work and contact pages",
+        "Six project pages with images and a short write-up each",
+        "A contact form and links to your profiles",
+        "Basic SEO, so your name finds your site",
+      ],
+      hours: [25, 35],
+      weeks: [2, 2],
+      outcome: "What you'd get: one link that shows your work properly, ready for your CV, email signature and LinkedIn.",
+    },
+    faqs: [
+      {
+        question: "How much does a portfolio website cost?",
+        answer:
+          "With me, {2} for a few pages on a template, or {1} for a one-page site. Add about ₹1,000 a year for a domain; hosting can be free.",
+      },
+      {
+        question: "Do I need a portfolio website if I'm on LinkedIn?",
+        answer:
+          "LinkedIn shows your history; a portfolio shows your work, on your own terms. It's the link you control, and it comes up when people search your name.",
+      },
+      {
+        question: "Can I update it myself?",
+        answer: "Yes. On WordPress you edit it like a document; on a lighter setup, I'll show you how to add new projects.",
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes putting the finished site live on your domain, with checks after launch, at no extra cost.",
+      },
+    ],
+    estimator: { project_type: "Portfolio / Personal Website", country: "India" },
+    related: ["website-india", "wordpress-website"],
+  },
+
 ];
 
 export const COST_GUIDES = ALL_COST_GUIDES;

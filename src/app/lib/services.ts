@@ -121,7 +121,7 @@ const SERVICES: Service[] = [
     ],
     caseStudies: ["metro-gold", "the-future-scholars-academy", "novus-formulata"],
     resources: ["wordpress-rest-api-lock", "headless-wordpress-starter", "tailwind-wordpress-block-theme"],
-    costGuides: ["wordpress-website", "website-india", "headless-wordpress"],
+    costGuides: ["wordpress-website", "website-india", "website-redesign", "membership-website", "headless-wordpress"],
     estimator: { project_type: "Business Website", technology: "WordPress" },
     faqs: [
       {
@@ -180,7 +180,7 @@ const SERVICES: Service[] = [
     ],
     caseStudies: ["nivshakti"],
     resources: ["shopify-free-shipping-bar", "website-launch-checklist"],
-    costGuides: ["shopify-store", "wordpress-to-shopify-migration"],
+    costGuides: ["shopify-store", "ecommerce-website-india", "wordpress-to-shopify-migration"],
     estimator: { project_type: "E-commerce", technology: "Shopify" },
     faqs: [
       {
@@ -239,7 +239,7 @@ const SERVICES: Service[] = [
     ],
     caseStudies: ["studiolnc"],
     resources: ["headless-wordpress-starter", "website-launch-checklist"],
-    costGuides: ["saas-mvp", "headless-wordpress"],
+    costGuides: ["nextjs-website", "saas-mvp", "marketplace-mvp", "headless-wordpress"],
     estimator: { project_type: "SaaS / Web Application", technology: "Next.js / React" },
     faqs: [
       {

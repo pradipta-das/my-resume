@@ -76,7 +76,7 @@ function structuredData(guide: CostGuide) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-        { "@type": "ListItem", position: 2, name: "Website Cost Calculator", item: `${siteConfig.url}/cost-estimator` },
+        { "@type": "ListItem", position: 2, name: "Cost Guides", item: `${siteConfig.url}/cost` },
         { "@type": "ListItem", position: 3, name: guide.title, item: url },
       ],
     },
@@ -94,7 +94,7 @@ export default async function CostGuidePage({ params }: Props) {
 
   const sections = [
     { id: "prices", title: "Prices at a glance" },
-    ...(guide.comparison ? [{ id: "compare", title: "Freelancer, agency or DIY" }] : []),
+    ...(guide.comparison ? [{ id: "compare", title: guide.comparison.title ?? "Freelancer, agency or DIY" }] : []),
     { id: "running-costs", title: "Running costs" },
     { id: "cost-drivers", title: "What changes the price" },
     { id: "example", title: "A worked example" },
@@ -123,8 +123,8 @@ export default async function CostGuidePage({ params }: Props) {
         ====================================================== */}
 
         <header className="post-hero">
-          <Link href="/cost-estimator" className="post-back">
-            <span className="link-sweep">← Website cost calculator</span>
+          <Link href="/cost" className="post-back">
+            <span className="link-sweep">← All cost guides</span>
           </Link>
 
           <p data-reveal="fade-up" className="eyebrow">
@@ -234,7 +234,7 @@ export default async function CostGuidePage({ params }: Props) {
 
             {guide.comparison && (
               <section id="compare">
-                <h2>Freelancer, agency or DIY</h2>
+                <h2>{guide.comparison.title ?? "Freelancer, agency or DIY"}</h2>
                 <p>{guide.comparison.intro}</p>
                 <div className="wp-block-table">
                   <table>

@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "The Journal", href: "/blog" },
   { label: "Resources", href: "/resources" },
   { label: "Cost Estimator", href: "/cost-estimator" },
+  { label: "Cost Guides", href: "/cost" },
   { label: "Visit studiolnc.dev", href: "https://www.studiolnc.dev" },
 ];
 
