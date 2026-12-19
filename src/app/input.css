@@ -652,10 +652,21 @@
     ====================================================== */
 
     .human-ai {
-        @apply relative flex min-h-[195px] items-center justify-center overflow-hidden border-t border-black p-3 bg-[url(/img-3.webp)] bg-no-repeat bg-contain bg-bottom;
+        @apply relative flex min-h-[195px] items-center justify-center overflow-hidden border-t border-black p-3 bg-no-repeat bg-contain bg-bottom;
         @apply sm:min-h-[270px] sm:p-5;
         @apply md:min-h-[390px] md:p-7;
         @apply lg:min-h-[600px] lg:p-10;
+
+        /* The halftone hands. WebP for every browser; AVIF (smaller for the
+           dot pattern) where image-set with types is understood, below. The
+           two live in separate rules so the minifier can't drop the fallback. */
+        background-image: url(/img-3.webp);
+    }
+
+    @supports (background-image: image-set(url(/img-3.avif) type("image/avif"))) {
+        .human-ai {
+            background-image: image-set(url(/img-3.avif) type("image/avif"), url(/img-3.webp) type("image/webp"));
+        }
     }
 
     .human-ai-title {
@@ -692,11 +703,12 @@
         @apply absolute inset-x-0 top-0;
     }
 
-    /* img-4.png is 232x730 and ends with a partly cut-off face below the
-       separator at rows 675-678. Each copy shows rows 0-678 only, so it ends
-       on that separator and the next copy starts cleanly at the top face. */
+    /* The client strip is 854x2688 at source size and ends with a partly
+       cut-off face below the separator at rows 2354-2377. Each copy shows rows
+       0-2377 only, so it ends on that separator and the next copy starts
+       cleanly at the top face. */
     .people-copy {
-        @apply aspect-[232/679] w-full overflow-hidden;
+        @apply aspect-[854/2378] w-full overflow-hidden;
 
         img {
             @apply block h-auto w-full;
@@ -868,6 +880,15 @@
     .footer-copy {
         @apply mt-4 max-w-sm font-secondary font-light leading-[1.6] text-white;
         @apply text-[clamp(0.75rem,0.8vw,0.875rem)];
+    }
+
+    .footer-location {
+        @apply mt-5 flex flex-col gap-1 font-secondary font-light not-italic leading-[1.6] text-white/75;
+        @apply text-[clamp(0.75rem,0.8vw,0.875rem)];
+    }
+
+    .footer-location a {
+        @apply w-fit text-white;
     }
 
     .footer-social {

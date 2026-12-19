@@ -81,7 +81,10 @@ function FeatureGroup({ label, question, name, items }: { label: string; questio
 }
 
 // The business country chosen in "Your Market", for questions on later steps.
-const CountryContext = createContext("");
+// India is chosen to start with, so prices start in rupees; picking another
+// country switches the currency.
+const DEFAULT_COUNTRY = "India";
+const CountryContext = createContext(DEFAULT_COUNTRY);
 
 // Budget brackets in the currency the estimate will be in. Keyed by currency,
 // so changing the country clears a bracket picked in the old currency.
@@ -308,7 +311,8 @@ const STEPS: { sideLabel: string; title: string; helper: string; content: React.
   {
     sideLabel: "Your Market",
     title: "Where is the business based?",
-    helper: "Your estimate comes in your local currency, compared with what agencies near you typically charge.",
+    helper:
+      "Prices are in rupees for India. Pick your country for US dollars, pounds, Canadian or Australian dollars, compared with what agencies near you typically charge.",
     content: (
       <>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -316,7 +320,7 @@ const STEPS: { sideLabel: string; title: string; helper: string; content: React.
             <label className="estimate-label" htmlFor="country">
               Country
             </label>
-            <select id="country" name="country" className="estimate-input" defaultValue="">
+            <select id="country" name="country" className="estimate-input" defaultValue={DEFAULT_COUNTRY}>
               <option value="">Select your country</option>
               <option>India</option>
               <option>United States</option>
@@ -464,7 +468,7 @@ export default function CostEstimatorForm({ children }: { children?: React.React
   // Bumping the key remounts the form, clearing every input and step state.
   const [formKey, setFormKey] = useState<number>(0);
   // The chosen business country; later questions use it (see CountryContext).
-  const [country, setCountry] = useState<string>("");
+  const [country, setCountry] = useState<string>(DEFAULT_COUNTRY);
 
   // Steps differ in height, so when the visitor has scrolled down a long step,
   // bring the step indicator back into view for the next one.
@@ -548,7 +552,7 @@ export default function CostEstimatorForm({ children }: { children?: React.React
 
   const startAgain = () => {
     setFormKey((key) => key + 1);
-    setCountry("");
+    setCountry(DEFAULT_COUNTRY);
     setCurrentStep(0);
     setIsSubmitted(false);
     setEstimate(null);

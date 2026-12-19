@@ -35,7 +35,7 @@ const FAQS = [
   {
     question: "Which currencies does it use?",
     answer:
-      "Rupees for businesses in India, and US dollars, pounds, Canadian dollars or Australian dollars for those countries. Everywhere else, the estimate is in US dollars.",
+      "It starts in rupees, for businesses in India. Choose the United States, the UK, Canada or Australia and it switches to US dollars, pounds, Canadian dollars or Australian dollars. Everywhere else, the estimate is in US dollars.",
   },
   {
     question: "How accurate is the estimate?",

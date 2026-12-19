@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import HomeHeader from "../components/HomeHeader";
 import HomeFooter from "../components/HomeFooter";
@@ -51,9 +51,9 @@ const STACK = [
   "AI integrations",
 ];
 
-// Same figures as the homepage.
+// Projects matches the homepage's "Websites shipped" (120+).
 const STATS = [
-  { value: 100, label: "Projects" },
+  { value: 120, label: "Projects" },
   { value: 60, label: "Brands" },
   { value: 50, label: "Partners" },
 ];
@@ -70,12 +70,23 @@ const jsonLd = {
     sameAs: Object.values(siteConfig.profiles),
     name: siteConfig.name,
     url: siteConfig.url,
-    image: `${siteConfig.url}/img-5.png`,
+    image: `${siteConfig.url}/portrait.webp`,
     jobTitle: "Consulting Developer & Technical Architect",
     homeLocation: { "@type": "Place", name: "Kolkata, West Bengal, India" },
     knowsAbout: ["Web development", "Next.js", "React", "WordPress", "Shopify", "Technical SEO", "Web performance", "UX design"],
   },
 };
+
+// The portrait, cropped from the original to 1400×1701 (bottom edge dropped).
+// AVIF where supported, otherwise Next's optimised WebP.
+const { props: PORTRAIT } = getImageProps({
+  src: "/portrait.webp",
+  alt: "Pradipta Das in an office, arms folded, smiling, drawn in halftone",
+  width: 1400,
+  height: 1701,
+  sizes: "(min-width: 768px) 50vw, 100vw",
+  loading: "eager",
+});
 
 export default async function AboutPage() {
   const { posts } = await withBuildFallback("Latest journal posts", () => getPosts(1, 3), {
@@ -119,15 +130,10 @@ export default async function AboutPage() {
 
         <section className="estimator-grid">
           <div data-reveal="image" data-drift className="estimator-cell about-portrait">
-            <Image
-              src="/img-5.png"
-              alt="Pradipta Das standing in a café doorway with a coffee"
-              width={736}
-              height={1308}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              loading="eager"
-              className="image-cover"
-            />
+            <picture className="contents">
+              <source type="image/avif" srcSet="/portrait-800.avif 800w, /portrait.avif 1400w" sizes={PORTRAIT.sizes} />
+              <img {...PORTRAIT} alt={PORTRAIT.alt} className="image-cover" />
+            </picture>
           </div>
 
           <div className="content-block-large flex flex-col justify-center">

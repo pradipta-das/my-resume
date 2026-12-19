@@ -10,6 +10,7 @@ import { drawBorders } from "../utils/drawBorders";
 import { magnetic } from "../utils/magnetic";
 import { openCookieSettings } from "../lib/analytics";
 import { RESOURCES } from "../lib/resources";
+import { LEGAL } from "../lib/legal";
 import { siteConfig } from "../lib/seo";
 import ResourceCard from "./ResourceCard";
 
@@ -81,6 +82,14 @@ export default function HomeFooter() {
             Whether you have a brief ready or just an idea you want to talk through, get in touch.
             No obligations, no agency pitch - just a conversation.
           </p>
+
+          {/* Where I am and how to reach me, on every page. */}
+          <address className="footer-location">
+            Based in Kolkata, India · working with clients worldwide
+            <a href={`mailto:${LEGAL.email}`} className="link-sweep">
+              {LEGAL.email}
+            </a>
+          </address>
 
           <div className="footer-social">
             <a href="/free-consultation" data-magnetic className="link-redraw">

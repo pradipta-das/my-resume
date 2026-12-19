@@ -1,7 +1,67 @@
 "use client";
 
 import React, { useLayoutEffect, useRef } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
+
+// The intro's desk scene: the <img> props Next would render, used inside a
+// <picture> so AVIF can be offered first.
+const { props: INTRO_IMAGE } = getImageProps({
+  src: "/img-1.webp",
+  alt: "A cup of coffee beside a laptop and notebook on a desk, drawn in halftone",
+  width: 1200,
+  height: 1381,
+  sizes: "(min-width: 640px) 40vw, 100vw",
+});
+
+// The client strip, the same way: one file, used three times by the looping
+// strip (a sizer and two copies). The column is 84–160px wide.
+const { props: CLIENT_STRIP } = getImageProps({
+  src: "/client-strip.webp",
+  alt: "",
+  width: 360,
+  height: 1133,
+  sizes: "(min-width: 1024px) 160px, (min-width: 768px) 120px, 85px",
+});
+
+function ClientStrip({ alt, className }: { alt: string; className?: string }) {
+  return (
+    <picture className="contents">
+      <source type="image/avif" srcSet="/client-strip-180.avif 180w, /client-strip.avif 360w" sizes={CLIENT_STRIP.sizes} />
+      <img {...CLIENT_STRIP} alt={alt} aria-hidden={alt === "" ? true : undefined} className={className} />
+    </picture>
+  );
+}
+
+// The iceberg diagram, the same way. It's contained in its box, so it's drawn
+// about 700px wide on large screens (650px tall) and 210px on phones (195px).
+const ICEBERG_SIZE = { width: 1400, height: 1292 };
+const { props: ICEBERG_IMAGE } = getImageProps({
+  src: "/iceberg.webp",
+  alt: "Iceberg diagram: the UI, behaviours and visuals show above the waterline; the UX, goals, thoughts, motivation and emotion sit below it",
+  ...ICEBERG_SIZE,
+  sizes: "(min-width: 1024px) 700px, (min-width: 640px) 50vw, 210px",
+});
+
+// The portrait beside the numbers, set in the brick-line frame (transparent
+// around the photo), drawn at 1622×1332, twice the old frame's size.
+const { props: METRICS_IMAGE } = getImageProps({
+  src: "/metrics-portrait.webp",
+  alt: "Pradipta Das, arms folded and smiling, drawn in halftone",
+  width: 1622,
+  height: 1332,
+  sizes: "(min-width: 640px) 50vw, 100vw",
+});
+
+// The process image: a halftone spread of hand tools, cropped from the
+// original to 1400×1701 (the bottom edge dropped). The frame is half the
+// row's width, so it is cropped further by object-cover.
+const { props: TOOLS_IMAGE } = getImageProps({
+  src: "/img-2.webp",
+  alt: "Hand tools laid out on a workbench: pliers, screwdrivers, a saw, a folding ruler and a box of screws, drawn in halftone",
+  width: 1400,
+  height: 1701,
+  sizes: "50vw",
+});
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -30,7 +90,7 @@ if (typeof window !== "undefined") {
  */
 
 // Waterline of the iceberg drawing, as a fraction of the image height.
-const ICEBERG_WATERLINE = 0.52;
+const ICEBERG_WATERLINE = 0.525;
 
 // The studio figures come from StudioLNC's "By the numbers" (studiolnc.dev).
 const STATS = [
@@ -139,7 +199,7 @@ export default function HomeBody() {
         // Waterline as a percentage of the frame, allowing for the letterbox
         // that object-contain adds above and below the drawing.
         const waterline = () => {
-          const ratio = (img.naturalHeight || 1049) / (img.naturalWidth || 1119);
+          const ratio = (img.naturalHeight || ICEBERG_SIZE.height) / (img.naturalWidth || ICEBERG_SIZE.width);
           const height = Math.min(img.clientHeight, img.clientWidth * ratio);
           const top = (img.clientHeight - height) / 2;
           return ((top + height * ICEBERG_WATERLINE) / img.clientHeight) * 100;
@@ -168,11 +228,14 @@ export default function HomeBody() {
       });
 
       // PEOPLE STRIP
-      // Two stacked copies scroll up by one copy's height and repeat, so the
-      // loop is seamless. Paused while the strip is off screen.
+      // Stacked copies scroll up by one copy's height and repeat, so the loop
+      // is seamless. There are three, because a copy is shorter than the frame
+      // and two would leave a gap at the bottom before the loop restarts.
+      // Paused while the strip is off screen.
       gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((el) => {
-        const loop = gsap.to(el.querySelector("[data-marquee-track]"), {
-          yPercent: -50,
+        const track = el.querySelector<HTMLElement>("[data-marquee-track]")!;
+        const loop = gsap.to(track, {
+          yPercent: -100 / track.children.length,
           duration: 30,
           ease: "none",
           repeat: -1,
@@ -222,7 +285,7 @@ export default function HomeBody() {
         </h1>
 
         <p data-split="words" className="hero-headline">
-          After 18 Years and 100+ Websites, Pradipta Das Still Starts With a Conversation
+          After 18 Years and 120+ Websites, Pradipta Das Still Starts With a Conversation
         </p>
 
         <p data-reveal="fade-up" className="hero-deck">
@@ -256,14 +319,12 @@ export default function HomeBody() {
 
       <section data-section="intro" className="intro-grid">
         <div data-reveal="image" data-drift className="intro-image">
-          <Image
-            src="/img-1.png"
-            alt="Coffee cup"
-            width={1080}
-            height={1349}
-            sizes="(min-width: 640px) 40vw, 100vw"
-            className="image-cover"
-          />
+          {/* AVIF where supported (the halftone is far smaller as AVIF);
+              otherwise Next's optimised WebP. */}
+          <picture className="contents">
+            <source type="image/avif" srcSet="/img-1-800.avif 800w, /img-1.avif 1200w" sizes={INTRO_IMAGE.sizes} />
+            <img {...INTRO_IMAGE} alt={INTRO_IMAGE.alt} className="image-cover" />
+          </picture>
         </div>
 
         <div className="intro-content">
@@ -386,14 +447,10 @@ export default function HomeBody() {
             </div>
 
             <div data-reveal="image" data-drift className="image-block">
-              <Image
-                src="/img-2.png"
-                alt="Creative structure"
-                width={802}
-                height={889}
-                sizes="50vw"
-                className="image-cover"
-              />
+              <picture className="contents">
+                <source type="image/avif" srcSet="/img-2-800.avif 800w, /img-2.avif 1400w" sizes={TOOLS_IMAGE.sizes} />
+                <img {...TOOLS_IMAGE} alt={TOOLS_IMAGE.alt} className="image-cover" />
+              </picture>
             </div>
           </div>
         </div>
@@ -402,15 +459,14 @@ export default function HomeBody() {
 
         <div className="blueprint-right">
           <div data-iceberg className="blueprint-image max-sm:order-2">
-            <Image
-              src="/iceberg-bg.jpg"
-              alt="UX planning"
-              width={1119}
-              height={1049}
-              // Contained in a 195px-tall box on phones, so it's drawn about 210px wide.
-              sizes="(min-width: 640px) 50vw, 210px"
-              className="image-contain"
-            />
+            <picture className="contents">
+              <source
+                type="image/avif"
+                srcSet="/iceberg-700.avif 700w, /iceberg.avif 1400w"
+                sizes={ICEBERG_IMAGE.sizes}
+              />
+              <img {...ICEBERG_IMAGE} alt={ICEBERG_IMAGE.alt} className="image-contain" />
+            </picture>
           </div>
 
           <div
@@ -501,29 +557,20 @@ export default function HomeBody() {
           <div data-reveal="image" data-marquee className="people-list">
             <div className="people-frame">
               {/* Invisible sizer keeps the strip's original footprint. */}
-              <Image
-                src="/img-4.png"
-                alt=""
-                aria-hidden="true"
-                width={232}
-                height={730}
-                className="image-cover invisible"
-              />
+              <ClientStrip alt="" className="image-cover invisible" />
 
               {/* Each copy stops at the strip's last separator, cutting off the
                   partial face below it, so the loop's seam lands on a line
                   rather than between two half faces. */}
               <div data-marquee-track className="people-track">
                 <div className="people-copy">
-                  <Image
-                    src="/img-4.png"
-                    alt="Illustrated faces standing in for the clients I've worked with"
-                    width={232}
-                    height={730}
-                  />
+                  <ClientStrip alt="Halftone faces standing in for the clients I've worked with" />
                 </div>
                 <div className="people-copy" aria-hidden="true">
-                  <Image src="/img-4.png" alt="" width={232} height={730} />
+                  <ClientStrip alt="" />
+                </div>
+                <div className="people-copy" aria-hidden="true">
+                  <ClientStrip alt="" />
                 </div>
               </div>
             </div>
@@ -636,14 +683,10 @@ export default function HomeBody() {
         </div>
 
         <div data-reveal="image" data-drift className="metrics-image">
-          <Image
-            src="/metrics-image.png"
-            alt="Creative professional"
-            width={811}
-            height={666}
-            sizes="(min-width: 640px) 50vw, 100vw"
-            className="image-cover"
-          />
+          <picture className="contents">
+            <source type="image/avif" srcSet="/metrics-portrait-811.avif 811w, /metrics-portrait.avif 1622w" sizes={METRICS_IMAGE.sizes} />
+            <img {...METRICS_IMAGE} alt={METRICS_IMAGE.alt} className="image-cover" />
+          </picture>
         </div>
       </section>
     </main>

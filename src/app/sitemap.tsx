@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
 import { fetchAllPosts } from "./lib/wordpress";
-import { getCategories } from "./lib/blog";
 import { getCaseStudies } from "./lib/case-studies";
 import { getComics } from "./lib/comic-strips";
 import { RESOURCES } from "./lib/resources";
@@ -10,10 +9,9 @@ import { SERVICES } from "./lib/services";
 import { withBuildFallback } from "./lib/build-fallback";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, caseStudies, categories, comics] = await Promise.all([
+  const [posts, caseStudies, comics] = await Promise.all([
     withBuildFallback("Blog posts", fetchAllPosts, []),
     withBuildFallback("Case studies", getCaseStudies, []),
-    withBuildFallback("Blog categories", getCategories, []),
     withBuildFallback("Comics", getComics, []),
   ]);
 
@@ -121,11 +119,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const categoryPages = categories.map((category) => ({
-    url: `https://pradipta.online/blog?category=${category.slug}`,
-    changeFrequency: "weekly" as const,
-    priority: 0.6,
-  }));
+  // Blog category filters (/blog?category=…) are left out: they're
+  // filtered views of /blog, not pages of their own.
 
   const resourcePages = RESOURCES.map((resource) => ({
     url: `https://pradipta.online/resources/${resource.slug}`,
@@ -149,6 +144,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...resourcePages,
     ...blogPages,
     ...comicPages,
-    ...categoryPages,
   ];
 }

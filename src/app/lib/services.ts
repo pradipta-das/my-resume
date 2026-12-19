@@ -121,7 +121,7 @@ const SERVICES: Service[] = [
     ],
     caseStudies: ["metro-gold", "the-future-scholars-academy", "novus-formulata"],
     resources: ["wordpress-rest-api-lock", "headless-wordpress-starter", "tailwind-wordpress-block-theme"],
-    costGuides: ["wordpress-website", "website-india", "website-redesign", "membership-website", "headless-wordpress"],
+    costGuides: ["wordpress-website", "website-kolkata", "website-india","website-redesign", "membership-website", "headless-wordpress"],
     estimator: { project_type: "Business Website", technology: "WordPress" },
     faqs: [
       {

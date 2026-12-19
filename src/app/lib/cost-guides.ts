@@ -63,6 +63,23 @@ export type CostGuide = {
 // Adds two sets of hours (a project type plus an addition).
 const plus = (a: Hours, b: Hours): Hours => [a[0] + b[0], a[1] + b[1]];
 
+// Metro Gold, the worked example in both the WordPress and the Kolkata guides.
+const METRO_GOLD_EXAMPLE: CostGuide["example"] = {
+  title: "A brand website: Metro Gold",
+  brief:
+    "One of Kolkata's best-known bakery brands, baking since 2004, needed a site that shows its whole range, tells its story of hygiene and quality, and makes getting in touch easy.",
+  scope: [
+    "A custom WordPress theme with GSAP animation",
+    "Products as their own content type, so every bread and bun has a page and the range grows without code",
+    "About, gallery, CSR, media and events, careers and blog sections",
+    "reCAPTCHA-protected forms, WhatsApp on every page, Mailjet email and Cloudflare in front",
+  ],
+  hours: [80, 95],
+  weeks: [6, 7],
+  outcome: "The team adds products and news themselves, and mobile load time fell from 5.1s to 2.0s.",
+  caseStudy: "metro-gold",
+};
+
 const ALL_COST_GUIDES: CostGuide[] = [
   /* =========================================================
      WEBSITE DEVELOPMENT COST IN INDIA
@@ -183,7 +200,117 @@ const ALL_COST_GUIDES: CostGuide[] = [
       },
     ],
     estimator: { project_type: "Business Website", technology: "WordPress", country: "India" },
-    related: ["wordpress-website", "website-redesign", "shopify-store"],
+    related: ["website-kolkata", "wordpress-website", "shopify-store"],
+  },
+
+  /* =========================================================
+     WEBSITE DEVELOPMENT COST IN KOLKATA
+  ========================================================= */
+  {
+    slug: "website-kolkata",
+    draft: false,
+    updated: "2026-12-17",
+    type: "Websites · Kolkata",
+    title: "Website Development Cost in Kolkata",
+    seoTitle: "Website Development Cost in Kolkata (2026 ₹ Price Guide)",
+    description:
+      "What a website costs in Kolkata in 2026: prices in ₹ for portfolio, business and custom-designed sites, yearly costs, and freelancer vs agency vs DIY, from a Kolkata developer.",
+    answer:
+      "A business website in Kolkata costs {2} built from a quality template, or {3} with a custom design. A small portfolio site costs {1}. Domain, hosting and email add about ₹5,000–₹15,000 a year.",
+    currencies: ["INR"],
+    options: [
+      {
+        name: "Portfolio or small site",
+        includes: "1–5 pages, a template design, a contact form, WhatsApp and Google Maps",
+        hours: PROJECT_HOURS.portfolio.hours,
+        weeks: [1, 2],
+      },
+      {
+        name: "Business website",
+        includes: "6–15 pages on WordPress, starting from a template, with forms, a blog and analytics",
+        hours: PROJECT_HOURS.businessTemplate.hours,
+        weeks: [2, 4],
+      },
+      {
+        name: "Custom-designed business website",
+        includes: "6–15 pages designed around your brand, with custom layouts and light animation",
+        hours: PROJECT_HOURS.businessCustom.hours,
+        weeks: [4, 7],
+      },
+    ],
+    comparison: {
+      title: "Freelancer, agency or DIY in Kolkata",
+      intro:
+        "The same business website, built four ways. The agency range is from Kolkata agencies' published 2026 rate cards, and the DIY figure is a typical builder plan; neither is a quote.",
+      rows: [
+        {
+          option: "DIY website builder",
+          price: "₹3,000–₹12,000 a year",
+          suits: "A simple page while you test an idea, if you have the time to build it",
+        },
+        {
+          option: "Working with me",
+          price: formatRange(priceHours(PROJECT_HOURS.businessTemplate.hours, "INR"), "INR"),
+          suits: "Most small businesses: one person who plans, builds and looks after the site",
+        },
+        {
+          option: "Typical experienced freelancer",
+          price: formatRange(freelancePrice(PROJECT_HOURS.businessTemplate.hours, "INR"), "INR"),
+          suits: "The same work at common freelance rates in India",
+        },
+        {
+          option: "Kolkata agency",
+          price: "₹25,000–₹1,00,000+",
+          suits: "Businesses that want a team, account management and marketing under one roof",
+        },
+      ],
+    },
+    runningCosts: [
+      { item: "Domain (.com or .in)", cost: "₹800–₹1,500 a year", note: "Renewal prices are often higher than the first year" },
+      { item: "Hosting", cost: "₹3,000–₹12,000 a year", note: "Shared or managed WordPress hosting with daily backups" },
+      { item: "Business email", cost: "₹0–₹3,000 a year per mailbox", note: "Free tiers exist; paid plans add storage and support" },
+      { item: "SSL certificate", cost: "Free", note: "Included with almost every host" },
+      { item: "Updates and support", cost: "₹1,500–₹5,000 a month", note: "Optional: updates, backups checks and small edits" },
+    ],
+    drivers: [
+      { title: "Design", text: "A template is the quickest start; a custom design takes longer but fits your brand exactly." },
+      { title: "Number of layouts", text: "Ten pages that share three layouts cost far less than ten different ones." },
+      {
+        title: "English and Bengali",
+        text: "A site in both languages needs every page twice, a language switch and search tags for each version.",
+      },
+      { title: "Features", text: "Online orders, booking, payments and integrations each add a few hours to a few days." },
+      { title: "Content", text: "Having your text and photos ready keeps the project moving; writing them for you adds time." },
+    ],
+    example: METRO_GOLD_EXAMPLE,
+    faqs: [
+      {
+        question: "How much does a website cost in Kolkata?",
+        answer:
+          "A business website costs {2} from a template or {3} with a custom design, and a small portfolio site {1}. Add about ₹5,000–₹15,000 a year for domain, hosting and email.",
+      },
+      {
+        question: "Have you built websites for Kolkata businesses?",
+        answer:
+          "Yes. I'm based in Kolkata, and two recent West Bengal projects are Metro Gold, one of the city's best-known bakery brands, and The Future Scholars' Academy, a CBSE school in Baduria. Both have case studies on this site.",
+      },
+      {
+        question: "Can my website be in Bengali as well as English?",
+        answer: `Yes. A second language usually adds ${formatRange(priceHours(ADDITION_HOURS.multiLanguage.hours, "INR"), "INR")}, for the language switch, the search tags and checking every page in both. You provide or approve the Bengali text.`,
+      },
+      {
+        question: "Is putting the site live included?",
+        answer:
+          "Yes. Every build includes moving the finished site from development to your live hosting or store, with checks after launch, at no extra cost.",
+      },
+      {
+        question: "Should I hire a freelancer or an agency in Kolkata?",
+        answer:
+          "For most small business sites, one experienced developer costs less and you talk to the person doing the work. An agency makes sense when you also need ongoing marketing, a large team or several projects at once.",
+      },
+    ],
+    estimator: { project_type: "Business Website", technology: "WordPress", country: "India" },
+    related: ["website-india", "wordpress-website", "website-redesign"],
   },
 
   /* =========================================================
@@ -329,21 +456,7 @@ const ALL_COST_GUIDES: CostGuide[] = [
       { title: "Content editing", text: "Custom blocks and fields let your team edit without breaking the design." },
       { title: "Headless", text: "A separate front end costs more to build but loads faster and is harder to break." },
     ],
-    example: {
-      title: "A brand website: Metro Gold",
-      brief:
-        "One of Kolkata's best-known bakery brands, baking since 2004, needed a site that shows its whole range, tells its story of hygiene and quality, and makes getting in touch easy.",
-      scope: [
-        "A custom WordPress theme with GSAP animation",
-        "Products as their own content type, so every bread and bun has a page and the range grows without code",
-        "About, gallery, CSR, media and events, careers and blog sections",
-        "reCAPTCHA-protected forms, WhatsApp on every page, Mailjet email and Cloudflare in front",
-      ],
-      hours: [80, 95],
-      weeks: [6, 7],
-      outcome: "The team adds products and news themselves, and mobile load time fell from 5.1s to 2.0s.",
-      caseStudy: "metro-gold",
-    },
+    example: METRO_GOLD_EXAMPLE,
     faqs: [
       {
         question: "Is WordPress free?",
